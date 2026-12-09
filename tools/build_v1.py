@@ -399,11 +399,24 @@ def render(page):
     return doc
 
 
+_versions = {}
+
+
+def asset_version(rel_path):
+    if rel_path not in _versions:
+        import hashlib
+        f = OUT / rel_path
+        _versions[rel_path] = hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else "0"
+    return _versions[rel_path]
+
+
 def write(path, doc):
     dest = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
     dest.parent.mkdir(parents=True, exist_ok=True)
     depth = len(dest.relative_to(OUT).parts) - 1
     rel = "../" * depth or "./"
+    # ?v=<empreinte> sur les CSS et JS du site : un fichier modifié est rechargé partout, sans cache périmé
+    doc = re.sub(r'((?:href|src)="/assets/(?:css|js)/[^"?]+\.(?:css|js))"', lambda m: f'{m.group(1)}?v={asset_version(m.group(1).split("=", 1)[1][2:])}"', doc)
     doc = re.sub(r'((?:href|src|poster|data-src|srcset)=")/(?!/)', r"\1" + rel, doc)
     lang_dir = "en/" if path.startswith("/en/") else ""
     doc = doc.replace("<head>", f"<head>\n<script>window.QBASE='{rel}';window.QHOME='{rel}{lang_dir}'</script>", 1)
