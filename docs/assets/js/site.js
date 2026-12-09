@@ -47,10 +47,17 @@
   /* Apparitions au scroll */
   const targets = document.querySelectorAll('[data-reveal],[data-mask],.line-in');
   if (motion && 'IntersectionObserver' in window) {
+    /* Un élément masqué par clip-path a une surface visible nulle pour l'IntersectionObserver
+       (selon le contexte : overflow, transformation) : on observe alors son parent. */
+    const watched = new Map();
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+      entries.forEach((en) => { if (en.isIntersecting) { watched.get(en.target).forEach((t) => t.classList.add('is-in')); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
-    targets.forEach((t) => io.observe(t));
+    targets.forEach((t) => {
+      const w = t.hasAttribute('data-mask') && t.parentElement ? t.parentElement : t;
+      if (!watched.has(w)) { watched.set(w, []); io.observe(w); }
+      watched.get(w).push(t);
+    });
     /* filet de sécurité : rien ne reste caché */
     setTimeout(() => targets.forEach((t) => {
       const r = t.getBoundingClientRect();

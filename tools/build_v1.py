@@ -148,6 +148,35 @@ def fmt_price(n, lang):
 MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
 
+LOGO_NAMES = {"selenium": "Selenium", "ranorex": "Ranorex", "soapui": "SoapUI", "cucumber": "Cucumber",
+              "2024/01/2.png": "Ranorex", "2024/01/1-1.png": "SoapUI", "2023/12/9.png": "Cucumber"}
+
+
+def tidy_prose(body):
+    """Restes de la mise en page Elementor du site en ligne, retirés à l'affichage :
+    sous-titre en minuscules collé sous un titre, titres de sections restées vides (carrousels
+    non repris), suites de petites images (logos) mises en rangée."""
+    # « services de test logiciels » : court paragraphe en minuscules juste sous un titre
+    body = re.sub(r"(</h[2-4]>)\s*<p>\s*([a-zà-ÿ][^<.]{0,40})\s*</p>",
+                  lambda m: m.group(1) if len(m.group(2).split()) <= 5 else m.group(0), body)
+    # titre suivi directement d'un titre de même niveau ou plus haut : section vide
+    for _ in range(3):
+        body = re.sub(r"(<h([2-4])[^>]*>(?:(?!</h\2>).)*</h\2>)\s*(?=<h([2-4])[^>]*>)",
+                      lambda m: "" if int(m.group(3)) <= int(m.group(2)) else m.group(1), body, flags=re.S)
+    # suites d'au moins deux petites images (≤ 320 px) : une rangée de logos
+    def row(m):
+        imgs = re.findall(r"<img[^>]*>", m.group(0))
+        out = []
+        for im in imgs:
+            src = re.search(r'src="([^"]+)"', im).group(1).lower()
+            name = next((v for k, v in LOGO_NAMES.items() if k in src), "")
+            out.append(im.replace('alt=""', f'alt="{name}"') if name else im)
+        return '<div class="logo-row">' + "".join(out) + "</div>"
+    small = r'<img[^>]*\bwidth="(?:[1-9]\d|[12]\d\d|3[01]\d|320)"[^>]*>'
+    body = re.sub(rf"(?:{small}\s*){{2,}}", row, body)
+    return body
+
+
 def fmt_date(iso, lang):
     d = dt.date.fromisoformat(iso[:10])
     if lang == "fr":
@@ -484,7 +513,7 @@ def article_pages():
         if i["path"] in PAGES:  # la page de la maquette reprend cette adresse (quiz ISTQB)
             continue
         home = (t["home"], lang_home(lang))
-        body_html = relink(i["body"], lang)
+        body_html = tidy_prose(relink(i["body"], lang))
         ld, extra, cta, nav = [], "", "default", ""
         if kind == "post":
             cat = (i.get("categories") or [""])[0]
@@ -511,7 +540,8 @@ def article_pages():
                 dates = f'{t["from_to"][0]}{fmt_date(s["start"], lang)}{t["from_to"][1]}{fmt_date(s["end"], lang)}'
                 subj = quote(f'{i["title"]} | {dates}', safe="")
                 fmt_s = {"Live Virtual Classroom, Onsite": "Classe virtuelle ou présentiel" if lang == "fr" else "Live virtual classroom or onsite"}.get(s["format"], s["format"])
-                rows.append(f'<li><time datetime="{s["start"]}" class="session-date">{fmt_date(s["start"], lang)}</time><div><p>{dates}'
+                dm, yr = fmt_date(s["start"], lang).rsplit(" ", 1)
+                rows.append(f'<li><time datetime="{s["start"]}" class="session-date">{dm}<small>{yr}</small></time><div><p>{dates}'
                             f'{" · " + esc(fmt_s) if fmt_s else ""}</p><a class="btn" href="mailto:training@q-leap.eu?subject={subj}&amp;body={quote(t["book_body"], safe="")}">{t["book"]}</a></div></li>')
             sess = f'<ul class="session-list">{"".join(rows)}</ul>' if rows else f'<p>{t["no_session"]} <a href="mailto:training@q-leap.eu">training@q-leap.eu</a></p>'
             pdfs = "".join(f'<a class="link" href="{p}">{lbl} <span class="arw" aria-hidden="true"></span></a>' for p, lbl in ((i["programPdf"], t["program"]), (i["syllabusPdf"], t["syllabus"])) if p)

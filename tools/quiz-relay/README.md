@@ -8,7 +8,7 @@ Maquette uniquement (komorebideuxiemedunom.github.io/qleap-preview). Séparé du
 - À la fin : son score, puis un e-mail de corrigé (ses erreurs d'abord, avec sa réponse, la bonne réponse et l'explication, puis ses bonnes réponses).
 
 ## Ce que reçoit Q-Leap
-- Un e-mail par quiz terminé à `RECIPIENT` : prénom, nom, poste, e-mail, note, langue, accord offres.
+- Aucun e-mail à l'équipe (choix de Lucas, 09/12) : les résultats se lisent dans la base, via la page privée. `RECIPIENT` ne sert plus que d'adresse de réponse du corrigé.
 - Le contact dans la liste Brevo « Quiz ISTQB – maquette », avec QUIZ_POSTE, QUIZ_SCORE, QUIZ_DATE, QUIZ_LANGUE et QUIZ_OFFRES (vrai seulement si la case est cochée : ne cibler que QUIZ_OFFRES = oui dans les campagnes).
 - La page privée `<worker>/admin` (identifiant `q-leap`, mot de passe donné par deploy.sh) : participants triés par e-mail, nom et poste affichés, chaque tentative avec sa note et le détail des erreurs, filtre, export CSV (`/admin.csv`).
 
@@ -29,5 +29,5 @@ Maquette uniquement (komorebideuxiemedunom.github.io/qleap-preview). Séparé du
 
 ## Limites et points ouverts
 - Pas de vérification de l'adresse e-mail : quelqu'un peut saisir l'adresse d'un autre. Le corrigé envoyé a un contenu fixe (aucun texte libre ne passe), et au-delà de 20 quiz par jour pour une adresse plus aucun e-mail ne part. Si des abus apparaissent : Cloudflare Turnstile.
-- Brevo gratuit : 300 e-mails par jour, soit environ 150 quiz (2 e-mails chacun).
+- Brevo gratuit : 300 e-mails par jour, soit 300 quiz (un corrigé chacun).
 - Avant la mise en ligne sur q-leap.eu : ajouter le quiz à la politique de confidentialité (données, finalité, 2 ans, suppression sur demande à contact@q-leap.eu), et ajouter l'origine q-leap.eu à ALLOWED_ORIGINS.

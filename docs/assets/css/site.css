@@ -362,3 +362,11 @@ a.row:focus-visible::before{transform:scaleX(1)}
 .quiz-history{margin:0 0 40px;max-width:760px}
 .quiz-history ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .quiz-history li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line,#ddd)}
+/* Liens et boutons qui suivent une liste : même respiration partout */
+.section-content > .rows + p{margin-top:28px}
+.section-content > p:has(> .btn:only-child){margin-top:24px}
+/* Pages reprises du site en ligne : images posées, logos en rangée */
+.prose img{margin-block:1.6em;border-radius:2px}
+.prose p>img{margin-block:1em .4em}
+.logo-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;margin-block:1.4em}
+.logo-row img{width:150px;height:auto;margin:0;object-fit:contain}

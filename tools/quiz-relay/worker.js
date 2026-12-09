@@ -7,7 +7,6 @@
 //                (table results, schema.sql); then, in the background:
 //                  - the person gets a recap e-mail: every question, their answer, the correct
 //                    answer and the explanation, mistakes first;
-//                  - the team gets one e-mail (first name, last name, job, e-mail, score);
 //                  - the person is added or updated in the Brevo list « Quiz ISTQB – maquette ».
 //                Answers {"ok": true, "score": n, "total": n} or {"ok": false, "error": "…"}.
 // GET  /admin    Private results page (HTTP Basic auth, user "q-leap", password ADMIN_PASSWORD):
@@ -71,7 +70,7 @@ export default {
       .bind(now, r.email, r.firstName, r.lastName, r.job, r.lang, r.quiz, r.score, r.total, JSON.stringify(r.answers), r.marketing ? 1 : 0).run();
 
     if ((recent?.n || 0) < MAX_PER_EMAIL_PER_DAY) {
-      const jobs = [['team mail', notify(env, r, now)], ['recap mail', recap(env, r, quiz)], ['brevo contact', upsertContact(env, r, now)]];
+      const jobs = [['recap mail', recap(env, r, quiz)], ['brevo contact', upsertContact(env, r, now)]];
       const work = Promise.allSettled(jobs.map(([, p]) => p)).then((all) =>
         all.forEach((p, i) => p.status === 'rejected' && console.error(jobs[i][0], String(p.reason))));
       ctx?.waitUntil ? ctx.waitUntil(work) : await work;
@@ -129,24 +128,6 @@ async function brevo(env, path, body) {
   if (!response.ok) throw new Error(`${response.status} ${await response.text()}`);
   const text = await response.text();
   try { return text ? JSON.parse(text) : {}; } catch { return {}; }
-}
-
-function notify(env, r, now) {
-  const pct = Math.round((r.score / r.total) * 100);
-  const rows = [
-    ['Prénom', r.firstName], ['Nom', r.lastName], ['Poste', r.job], ['E-mail', r.email],
-    ['Note', `${r.score} / ${r.total} (${pct} %)`], ['Langue', r.lang.toUpperCase()],
-    ['Offres de formation', r.marketing ? 'oui' : 'non'], ['Date', now.replace('T', ' ').slice(0, 16) + ' UTC'],
-  ];
-  const html = `<p>Quiz ISTQB Foundation terminé sur la maquette du site.</p><table cellpadding="6" style="border-collapse:collapse;font:14px Arial,sans-serif">${
-    rows.map(([k, v]) => `<tr><th align="left" style="border-bottom:1px solid #ddd">${k}</th><td style="border-bottom:1px solid #ddd">${escape(v)}</td></tr>`).join('')}</table>`;
-  return brevo(env, 'smtp/email', {
-    sender: { email: env.SENDER_EMAIL, name: env.SENDER_NAME || 'Quiz ISTQB' },
-    to: [{ email: env.RECIPIENT }],
-    replyTo: { email: r.email, name: `${r.firstName} ${r.lastName}` },
-    subject: `Quiz ISTQB : ${r.firstName} ${r.lastName} · ${r.score}/${r.total}`,
-    htmlContent: html,
-  });
 }
 
 const RECAP = {

@@ -9,11 +9,13 @@
 .hero-q{position:absolute;right:var(--gut);top:-12px;width:min(34vw,520px);z-index:1;pointer-events:none}
 .hero-q-svg{width:100%;height:auto;overflow:visible}
 .hero-q-svg .ink{fill:none;stroke:var(--ink);stroke-width:.35;opacity:.18}
-.hero-q-svg .tail{fill:var(--blue);transform-box:fill-box;transform-origin:0 0}
-.motion .hero-q-svg .ink{stroke-dasharray:420;stroke-dashoffset:420;animation:qdraw 2.2s var(--ease-io) .25s forwards}
-.motion .hero-q-svg .tail{transform:scale(0);animation:qtail .9s var(--ease) 1.5s forwards}
+.hero-q-svg .tail{fill:var(--blue);transform-box:fill-box;transform-origin:14% 16%}
+/* Le contour (319 unités) se dessine jusqu'à l'encoche où s'attache la queue ; la queue en sort
+   ensuite le long de son axe à 45°, comme le prolongement du même trait (aucun grossissement). */
+.motion .hero-q-svg .ink{stroke-dasharray:320;stroke-dashoffset:320;animation:qdraw 2s var(--ease-io) .25s forwards}
+.motion .hero-q-svg .tail{animation:qtail .75s var(--ease) 2.05s both}
 @keyframes qdraw{to{stroke-dashoffset:0}}
-@keyframes qtail{to{transform:scale(1)}}
+@keyframes qtail{0%{opacity:0;transform:rotate(45deg) scaleX(.001) rotate(-45deg)}1%{opacity:1}100%{opacity:1;transform:rotate(45deg) scaleX(1) rotate(-45deg)}}
 
 .routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
 .route{position:relative;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:16px;row-gap:6px;padding:22px 24px 24px 0;text-decoration:none;border-right:1px solid var(--line);overflow:hidden}
@@ -172,7 +174,8 @@ html:not(.motion) .mf-quote .w.hit::after{transform:scaleX(1)}
 /* ---------- Preuves ---------- */
 .proof-title{max-width:16ch;margin-bottom:var(--sp-5)}
 .accred{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:40px;font-size:var(--fs-s);color:var(--ink-2)}
-.accred p{margin:0;display:flex;align-items:center;gap:10px}
+.accred p{margin:0}
+.accred img{display:inline-block;vertical-align:middle;margin-right:10px}
 .accred b{color:var(--ink)}
 .accred img{width:32px;height:32px}
 .refs{margin-top:var(--sp-6)}

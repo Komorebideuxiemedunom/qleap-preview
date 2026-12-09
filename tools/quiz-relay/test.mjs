@@ -42,11 +42,11 @@ const rows = () => sqlite.prepare('SELECT * FROM results ORDER BY id').all();
 const toTeam = () => mails.filter((m) => m.to[0].email === 'digital@q-leap.eu');
 const toPerson = () => mails.filter((m) => m.to[0].email !== 'digital@q-leap.eu');
 
-// 1. valid result: score computed here (13/15, whatever the page claims), stored, 2 mails, Brevo contact
+// 1. valid result: score computed here (13/15, whatever the page claims), stored, recap only, Brevo contact
 let res = await post(body({ score: 15 }));
 assert.equal(res.status, 200); assert.deepEqual(await res.json(), { ok: true, score: 13, total: 15 });
 assert.equal(rows().length, 1); assert.equal(rows()[0].email, 'marie@example.com'); assert.equal(rows()[0].score, 13);
-assert.match(toTeam()[0].subject, /Marie Dupont · 13\/15/); assert.match(toTeam()[0].htmlContent, /Test analyst/);
+assert.equal(toTeam().length, 0, 'no e-mail to the team: results are on /admin'); assert.equal(mails.length, 1);
 assert.equal(contacts[0].attributes.QUIZ_SCORE, 13); assert.deepEqual(contacts[0].listIds, [42]);
 // Brevo set-up done once by the Worker: missing attributes created, French name attributes used
 assert.deepEqual(created.sort(), ['QUIZ_DATE', 'QUIZ_LANGUE', 'QUIZ_OFFRES', 'QUIZ_POSTE']);
@@ -83,9 +83,9 @@ assert.equal((await post(body(), 'http://localhost:8771')).status, 200);
 // 8. Brevo down: still ok and stored
 brevoStatus = 500; const before = rows().length;
 assert.equal((await post(body())).status, 200); assert.equal(rows().length, before + 1); brevoStatus = 201;
-// 9. flood guard: past 20 a day for one address, stored but no more mails (2 per quiz)
+// 9. flood guard: past 20 a day for one address, stored but no more recap e-mails
 mails = []; for (let i = 0; i < 25; i++) await post(body({ email: 'flood@example.com' }));
-assert.equal(mails.length, 40);
+assert.equal(mails.length, 20);
 // 10. private page: closed without the password, grouped by e-mail with names, mistakes listed; CSV
 const get = (path, pw) => worker.fetch(new Request('https://q.test' + path, { headers: pw ? { Authorization: 'Basic ' + btoa('q-leap:' + pw) } : {} }), env);
 assert.equal((await get('/admin')).status, 401); assert.equal((await get('/admin', 'wrong')).status, 401);
