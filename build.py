@@ -81,7 +81,7 @@ def build(PAGES=PAGES, PARTIALS_DIR=None, prefix=""):
             canonical="https://q-leap.eu/en/" + meta.get("path", ""),
             css=css, js=js, bodyclass=meta.get("bodyClass", ""), feature=html.escape(meta.get("feature", "")),
             hdrclass="on-dark" if meta.get("darkHero") else "",
-            header=partial("header.html", logo=svg("wordmark", "", "Q-LEAP, home"), nav=nav_items(active), panel=panel_items(active)),
+            header=partial("header.html", hdrclass="on-dark" if meta.get("darkHero") else "", logo=svg("wordmark", "", "Q-LEAP, home"), nav=nav_items(active), panel=panel_items(active)),
             topbar=partial("topbar.html", logo=svg("wordmark", "", "Q-LEAP, home"), nav=nav_items(active)) if (PARTIALS / "topbar.html").exists() else "",
             main=body,
             footer=expand(partial("footer.html", **cta(meta))))

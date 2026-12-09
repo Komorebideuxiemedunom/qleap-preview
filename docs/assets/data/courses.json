@@ -1,11 +1,21 @@
 [
   {
+    "title": "AI-Augmented Test Automation - Building automated tests with AI",
+    "slug": "ai-augmented-test-automation-training",
+    "organisation": "Q-Leap",
+    "level": "Other",
+    "duration_days": 2,
+    "price_eur_ex_vat": 1800,
+    "summary": "Hands-on training: over 2 days, 95% hands-on, learn how to build and maintain your automated tests with AI.",
+    "url": "https://q-leap.eu/en/trainings/ai-augmented-test-automation-training/"
+  },
+  {
     "title": "CFTL / ISTQB® Certified Tester, Artificial Intelligence",
     "slug": "cftl-istqb-certified-tester-artificial-intelligence",
     "organisation": "ISTQB",
     "level": "Other",
     "duration_days": 4,
-    "price_eur_ex_vat": null,
+    "price_eur_ex_vat": 1950,
     "summary": "Discover our Certified Tester - Artificial Intelligence course, designed to help you master testing specific to Artificial Intelligence.",
     "url": "https://q-leap.eu/en/trainings/cftl-istqb-certified-tester-artificial-intelligence/"
   },
@@ -88,6 +98,16 @@
     "price_eur_ex_vat": 1650,
     "summary": "The ISTQB Foundation Level certification is intended for anyone involved in software testing projects.",
     "url": "https://q-leap.eu/en/trainings/istqb-certified-tester-foundation-level/"
+  },
+  {
+    "title": "ISTQB® Certified Tester - Finance Testing",
+    "slug": "istqb-certified-tester-finance-testing",
+    "organisation": "ISTQB",
+    "level": "Other",
+    "duration_days": 2,
+    "price_eur_ex_vat": 1800,
+    "summary": "The ISTQB® Certified Tester Finance Testing (CT-FT) certification is aimed at testing and quality professionals working for banks, insurers, payment providers, fintechs or regulators.",
+    "url": "https://q-leap.eu/en/trainings/istqb-certified-tester-finance-testing/"
   },
   {
     "title": "Testing with generative AI - ISTQB® certification course",
