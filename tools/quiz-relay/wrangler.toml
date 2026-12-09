@@ -13,15 +13,14 @@ crons = ["17 3 * * *"] # daily purge of results older than 2 years
 [[d1_databases]]
 binding = "DB"
 database_name = "qleap-quiz-preview"
-database_id = "TO-FILL-BY-DEPLOY-SH"
+database_id = "639f3284-b684-43ca-a4a0-889438ae0c70"
 
 [vars]
 RECIPIENT = "digital@q-leap.eu"
 SENDER_EMAIL = "bot@q-leap.eu"
 SENDER_NAME = "Quiz ISTQB (maquette)"
 ALLOWED_ORIGINS = "https://komorebideuxiemedunom.github.io"
-BREVO_LIST_ID = "0" # set by setup-brevo.sh
-BREVO_NAME_ATTRS = "FIRSTNAME,LASTNAME" # set by setup-brevo.sh (PRENOM,NOM on a French account)
+BREVO_LIST_ID = "0" # 0: the Worker finds or creates the list « Quiz ISTQB – maquette » itself
 # Questions and correct answers are read from the site itself (quiz.json, quiz.fr.json)
 QUIZ_DATA_URL = "https://komorebideuxiemedunom.github.io/qleap-preview/assets/data/"
 TRAINING_URL_FR = "https://komorebideuxiemedunom.github.io/qleap-preview/trainings/istqb-certified-tester-foundation-level/"

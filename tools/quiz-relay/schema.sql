@@ -14,3 +14,5 @@ CREATE TABLE IF NOT EXISTS results (
   marketing INTEGER NOT NULL         -- 1 = agreed to receive training offers
 );
 CREATE INDEX IF NOT EXISTS results_email ON results (email, created_at);
+-- Brevo set-up done by the Worker itself (list id, name attributes), see ensureBrevo() in worker.js.
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);

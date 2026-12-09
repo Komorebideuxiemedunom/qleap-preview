@@ -19,13 +19,18 @@ const env = { DB, BREVO_API_KEY: 'k', RECIPIENT: 'digital@q-leap.eu', SENDER_EMA
 const SITE = 'https://komorebideuxiemedunom.github.io';
 const QFR = JSON.parse(readFileSync(here('../../docs/assets/data/quiz.fr.json'), 'utf8'));
 const RIGHT = QFR.questions.map((q) => q.answer);
-let mails = [], contacts = [], brevoStatus = 201;
+let mails = [], contacts = [], created = [], newList = [], brevoStatus = 201;
 globalThis.fetch = async (url, init = {}) => {
   if (url.startsWith(DATA)) return new Response(readFileSync(here('../../docs/assets/data/' + url.slice(DATA.length))));
   assert.equal(init.headers['api-key'], 'k');
   if (url.endsWith('/smtp/email')) { mails.push(JSON.parse(init.body)); return new Response('{}', { status: brevoStatus }); }
   if (url.endsWith('/contacts')) { contacts.push(JSON.parse(init.body)); return new Response('{}', { status: brevoStatus }); }
   if (url.endsWith('/account')) return new Response('{}', { status: 200 });
+  if (url.endsWith('/contacts/attributes')) return Response.json({ attributes: [{ name: 'PRENOM' }, { name: 'NOM' }, { name: 'QUIZ_SCORE' }] });
+  if (url.includes('/contacts/attributes/normal/')) { created.push(url.split('/').pop()); return new Response('', { status: 201 }); }
+  if (url.includes('/contacts/lists?')) return Response.json({ lists: [{ id: 3, name: 'Autre' }] });
+  if (url.includes('/contacts/folders')) return Response.json({ folders: [{ id: 9 }] });
+  if (url.endsWith('/contacts/lists')) { newList.push(JSON.parse(init.body)); return Response.json({ id: 77 }, { status: 201 }); }
   throw new Error('unexpected ' + url);
 };
 const answers = (wrong = []) => RIGHT.map((a, i) => (wrong.includes(i + 1) ? (a + 1) % 4 : a));
@@ -43,6 +48,9 @@ assert.equal(res.status, 200); assert.deepEqual(await res.json(), { ok: true, sc
 assert.equal(rows().length, 1); assert.equal(rows()[0].email, 'marie@example.com'); assert.equal(rows()[0].score, 13);
 assert.match(toTeam()[0].subject, /Marie Dupont · 13\/15/); assert.match(toTeam()[0].htmlContent, /Test analyst/);
 assert.equal(contacts[0].attributes.QUIZ_SCORE, 13); assert.deepEqual(contacts[0].listIds, [42]);
+// Brevo set-up done once by the Worker: missing attributes created, French name attributes used
+assert.deepEqual(created.sort(), ['QUIZ_DATE', 'QUIZ_LANGUE', 'QUIZ_OFFRES', 'QUIZ_POSTE']);
+assert.equal(contacts[0].attributes.PRENOM, 'Marie'); assert.equal('FIRSTNAME' in contacts[0].attributes, false);
 assert.equal('QUIZ_OFFRES' in contacts[0].attributes, false);
 // 2. recap to the person: French, mistakes (Q2, Q5) with their answer, the right one and the explanation
 const recap = toPerson()[0];
@@ -95,4 +103,12 @@ await worker.scheduled({}, env); assert.equal(rows().some((r) => r.id === 1), fa
 res = await worker.fetch(new Request('https://q.test/health'), env); assert.equal((await res.json()).ok, true);
 res = await worker.fetch(new Request('https://q.test/result', { method: 'OPTIONS', headers: { Origin: SITE } }), env);
 assert.equal(res.headers.get('Access-Control-Allow-Origin'), SITE);
+// 13. without BREVO_LIST_ID: the list « Quiz ISTQB – maquette » is created once, then reused
+const { default: fresh } = await import('./worker.js?fresh');
+sqlite.exec("DELETE FROM settings"); contacts = [];
+const env2 = { ...env, BREVO_LIST_ID: '0' };
+const post2 = (b) => fresh.fetch(new Request('https://q.test/result', { method: 'POST', body: b, headers: { Origin: SITE } }), env2);
+await post2(body({ email: 'a@example.com' })); await post2(body({ email: 'b@example.com' }));
+assert.equal(newList.length, 1); assert.deepEqual(newList[0], { name: 'Quiz ISTQB – maquette', folderId: 9 });
+assert.deepEqual(contacts.map((c) => c.listIds[0]), [77, 77]);
 console.log('quiz relay: all tests passed');

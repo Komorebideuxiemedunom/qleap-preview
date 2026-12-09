@@ -6,7 +6,7 @@
 (() => {
   const FR = document.documentElement.lang === 'fr', LOC = FR ? 'fr-FR' : 'en-GB', DATA = (window.QBASE || '/') + 'assets/data/', SUF = FR ? '.fr' : '';
   // Address of the deployed relay (tools/quiz-relay/deploy.sh writes it). Empty: results stay in the browser only.
-  const ENDPOINT = '';
+  const ENDPOINT = 'https://qleap-quiz-preview.qleapdigital.workers.dev/result';
   const QUIZ = 'istqb-foundation', KEY = 'qleap-quiz';
   const PRIVACY = (window.QBASE || '/') + (FR ? 'data-protection-notice/' : 'en/privacy-policy/');
   const T = FR ? {

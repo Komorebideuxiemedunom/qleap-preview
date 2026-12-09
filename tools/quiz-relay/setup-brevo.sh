@@ -2,10 +2,11 @@
 # One-off Brevo setup for the quiz relay: creates the contact attributes (QUIZ_POSTE, QUIZ_SCORE,
 # QUIZ_DATE, QUIZ_LANGUE, QUIZ_OFFRES) and the list « Quiz ISTQB – maquette », then writes the
 # list id and the account's name attributes into wrangler.toml. Run it yourself: it asks for the
-# Brevo API key, which is only kept in this shell's memory.
+# Brevo API key (or takes it from $BREVO_API_KEY), which is only kept in this shell's memory.
 set -euo pipefail
 cd "$(dirname "$0")"
-read -rsp "Clé API Brevo (non affichée) : " KEY; echo
+KEY=${BREVO_API_KEY:-}
+[ -n "$KEY" ] || { read -rsp "Clé API Brevo (non affichée) : " KEY; echo; }
 api() { curl -sS -H "api-key: $KEY" -H 'Content-Type: application/json' -H 'Accept: application/json' "$@"; }
 
 attrs=$(api https://api.brevo.com/v3/contacts/attributes)

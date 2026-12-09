@@ -16,20 +16,22 @@ if grep -q 'TO-FILL-BY-DEPLOY-SH' wrangler.toml; then
 fi
 $W d1 execute qleap-quiz-preview --remote --file schema.sql
 
+url=$($W deploy | grep -oE 'https://[a-z0-9.-]+\.workers\.dev' | head -1)
+echo "Worker : $url"
+
 secrets=$($W secret list 2>/dev/null || echo '[]')
 if ! grep -q BREVO_API_KEY <<<"$secrets"; then
-  echo "Clé API Brevo (la même que pour setup-brevo.sh) :"
-  $W secret put BREVO_API_KEY
+  if [ -n "${BREVO_API_KEY:-}" ]; then printf '%s' "$BREVO_API_KEY" | $W secret put BREVO_API_KEY >/dev/null
+  else echo "Clé API Brevo (la même que pour setup-brevo.sh) :"; $W secret put BREVO_API_KEY; fi
+  echo "clé Brevo enregistrée dans le Worker"
 fi
 if ! grep -q ADMIN_PASSWORD <<<"$secrets"; then
   pw=$(openssl rand -base64 24 | tr -d '/+=' | cut -c1-24)
   printf '%s' "$pw" | $W secret put ADMIN_PASSWORD >/dev/null
-  echo; echo "Page privée des résultats : identifiant q-leap, mot de passe $pw"
-  echo "(à ranger dans le gestionnaire de mots de passe : il n'est affiché qu'une fois)"; echo
+  security add-generic-password -U -s "qleap-quiz-admin" -a "q-leap" -w "$pw" 2>/dev/null && kc=" (aussi rangé dans le Trousseau macOS : qleap-quiz-admin)" || kc=""
+  echo; echo "Page privée des résultats : $url/admin"
+  echo "Identifiant q-leap, mot de passe $pw$kc"; echo
 fi
-
-url=$($W deploy | grep -oE 'https://[a-z0-9.-]+\.workers\.dev' | head -1)
-echo "Worker : $url"
 sed -i '' "s#const ENDPOINT = '[^']*';#const ENDPOINT = '$url/result';#" ../../docs/assets/js/quiz.js
 grep -n "const ENDPOINT" ../../docs/assets/js/quiz.js
 curl -s "$url/health"; echo

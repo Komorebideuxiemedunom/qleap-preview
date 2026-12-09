@@ -8,7 +8,7 @@
 //                  - the person gets a recap e-mail: every question, their answer, the correct
 //                    answer and the explanation, mistakes first;
 //                  - the team gets one e-mail (first name, last name, job, e-mail, score);
-//                  - the person is added or updated in the Brevo list BREVO_LIST_ID.
+//                  - the person is added or updated in the Brevo list « Quiz ISTQB – maquette ».
 //                Answers {"ok": true, "score": n, "total": n} or {"ok": false, "error": "…"}.
 // GET  /admin    Private results page (HTTP Basic auth, user "q-leap", password ADMIN_PASSWORD):
 //                participants sorted by e-mail, with name, job, every attempt and its mistakes.
@@ -21,7 +21,7 @@
 //
 // Settings (wrangler.toml [vars] and secrets): BREVO_API_KEY and ADMIN_PASSWORD (secrets),
 // RECIPIENT, SENDER_EMAIL, SENDER_NAME, ALLOWED_ORIGINS (comma-separated; localhost is always
-// allowed), BREVO_LIST_ID, BREVO_NAME_ATTRS, QUIZ_DATA_URL, TRAINING_URL_FR, TRAINING_URL_EN.
+// allowed), BREVO_LIST_ID (optional: the list is otherwise found or created, see ensureBrevo), QUIZ_DATA_URL, TRAINING_URL_FR, TRAINING_URL_EN.
 
 const RETENTION_DAYS = 730;
 const MAX_PER_EMAIL_PER_DAY = 20; // beyond, still stored but no e-mail and no Brevo update
@@ -127,6 +127,8 @@ async function brevo(env, path, body) {
     body: JSON.stringify(body),
   });
   if (!response.ok) throw new Error(`${response.status} ${await response.text()}`);
+  const text = await response.text();
+  try { return text ? JSON.parse(text) : {}; } catch { return {}; }
 }
 
 function notify(env, r, now) {
@@ -204,12 +206,9 @@ function recap(env, r, quiz) {
   });
 }
 
-function upsertContact(env, r, now) {
-  const listId = Number(env.BREVO_LIST_ID);
-  if (!listId) return Promise.resolve();
-  // Brevo names its first/last name attributes after the account's language: setup-brevo.sh
-  // writes the right pair in BREVO_NAME_ATTRS (FIRSTNAME,LASTNAME or PRENOM,NOM).
-  const [first, last] = (env.BREVO_NAME_ATTRS || 'FIRSTNAME,LASTNAME').split(',');
+async function upsertContact(env, r, now) {
+  const { listId, names } = await ensureBrevo(env);
+  const [first, last] = names.split(',');
   const attributes = {
     [first]: r.firstName, [last]: r.lastName,
     QUIZ_POSTE: r.job, QUIZ_SCORE: r.score, QUIZ_DATE: now.slice(0, 10), QUIZ_LANGUE: r.lang,
@@ -218,6 +217,41 @@ function upsertContact(env, r, now) {
   // without the box: a person who agreed once withdraws through Brevo's unsubscribe link.
   if (r.marketing) attributes.QUIZ_OFFRES = true;
   return brevo(env, 'contacts', { email: r.email, attributes, listIds: [listId], updateEnabled: true });
+}
+
+// The list and the contact attributes are created here, from Cloudflare, the first time they are
+// needed (the Brevo account only accepts API calls from authorised addresses, and Cloudflare's
+// are). The result is kept in D1 (table settings). BREVO_LIST_ID in [vars], when set, wins.
+const LIST_NAME = 'Quiz ISTQB – maquette';
+const ATTRS = { QUIZ_POSTE: 'text', QUIZ_SCORE: 'float', QUIZ_DATE: 'date', QUIZ_LANGUE: 'text', QUIZ_OFFRES: 'boolean' };
+let brevoSetup = null;
+async function ensureBrevo(env) {
+  if (brevoSetup) return brevoSetup;
+  const row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'brevo'").first();
+  if (row) return (brevoSetup = JSON.parse(row.value));
+  const attrs = (await brevoGet(env, 'contacts/attributes')).attributes || [];
+  for (const [name, type] of Object.entries(ATTRS)) {
+    if (!attrs.some((a) => a.name === name)) await brevo(env, `contacts/attributes/normal/${name}`, { type });
+  }
+  const names = attrs.some((a) => a.name === 'PRENOM') ? 'PRENOM,NOM' : 'FIRSTNAME,LASTNAME';
+  let listId = Number(env.BREVO_LIST_ID) || 0;
+  if (!listId) {
+    const lists = (await brevoGet(env, 'contacts/lists?limit=50')).lists || [];
+    listId = lists.find((l) => l.name === LIST_NAME)?.id;
+    if (!listId) {
+      const folder = ((await brevoGet(env, 'contacts/folders?limit=1')).folders || [])[0];
+      if (!folder) throw new Error('no Brevo contact folder');
+      listId = (await brevo(env, 'contacts/lists', { name: LIST_NAME, folderId: folder.id })).id;
+    }
+  }
+  brevoSetup = { listId, names };
+  await env.DB.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('brevo', ?)").bind(JSON.stringify(brevoSetup)).run();
+  return brevoSetup;
+}
+async function brevoGet(env, path) {
+  const res = await fetch(`https://api.brevo.com/v3/${path}`, { headers: { 'api-key': env.BREVO_API_KEY, Accept: 'application/json' } });
+  if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
+  return res.json();
 }
 
 // ---- Private results page --------------------------------------------------------------------
@@ -297,7 +331,7 @@ async function health(env, cors) {
     out.brevo = res.ok;
   } catch { /* keep false */ }
   try { await loadQuiz(env, 'istqb-foundation', 'fr'); out.quiz = true; } catch { /* keep false */ }
-  out.list = Number(env.BREVO_LIST_ID) > 0;
+  try { out.list = (await ensureBrevo(env)).listId; } catch (e) { out.list = false; out.listError = String(e).slice(0, 200); }
   out.ok = out.db && out.brevo && out.list && out.quiz;
   return json(out, out.ok ? 200 : 503, cors);
 }

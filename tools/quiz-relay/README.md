@@ -18,11 +18,14 @@ Maquette uniquement (komorebideuxiemedunom.github.io/qleap-preview). Séparé du
 - `test.mjs` : `node tools/quiz-relay/test.mjs` (D1 remplacé par SQLite, Brevo simulé, sans compte).
 - Côté page : `docs/assets/js/quiz.js` (constante `ENDPOINT`, vide tant que le service n'est pas déployé : le quiz fonctionne alors sans rien envoyer).
 
-## Mise en place (une fois)
-1. `npx wrangler login` avec le compte Cloudflare de Q-Leap.
-2. `tools/quiz-relay/setup-brevo.sh` : demande la clé Brevo, crée les attributs et la liste, écrit leur identifiant dans wrangler.toml.
-3. `tools/quiz-relay/deploy.sh` : crée la base, demande la clé Brevo (secret du Worker), crée le mot de passe de la page privée (affiché une seule fois), déploie et écrit l'adresse dans quiz.js.
-4. Committer wrangler.toml et quiz.js, pousser : la maquette envoie alors les résultats.
+## En ligne (09/12/2026)
+- Service : https://qleap-quiz-preview.qleapdigital.workers.dev (compte Cloudflare qleapdigital), base D1 `qleap-quiz-preview`.
+- Page privée : https://qleap-quiz-preview.qleapdigital.workers.dev/admin, identifiant `q-leap`, mot de passe dans le Trousseau macOS (`qleap-quiz-admin`).
+- Clé Brevo : `qleap-quiz` (accès restreint : e-mails transactionnels, contacts, lecture du compte ; expire le 09/12/2027 ou après 90 jours sans usage).
+- Le compte Brevo n'accepte les appels API que depuis des adresses autorisées : les serveurs Cloudflare passent, un Mac non. C'est donc le Worker qui crée la liste et les attributs (ensureBrevo, mémorisé dans la table settings) ; setup-brevo.sh ne sert que depuis une adresse autorisée.
+
+## Redéployer
+`npx wrangler login` (compte Q-Leap), puis `tools/quiz-relay/deploy.sh` : applique schema.sql, déploie, pose les secrets manquants, écrit l'adresse dans quiz.js.
 
 ## Limites et points ouverts
 - Pas de vérification de l'adresse e-mail : quelqu'un peut saisir l'adresse d'un autre. Le corrigé envoyé a un contenu fixe (aucun texte libre ne passe), et au-delà de 20 quiz par jour pour une adresse plus aucun e-mail ne part. Si des abus apparaissent : Cloudflare Turnstile.
