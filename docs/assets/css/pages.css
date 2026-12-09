@@ -80,14 +80,15 @@
 .prod--bot .btn:hover, .prod--bot .btn:focus-visible { background: #00cbbe; color: #141414; }
 .prod--bot .media img { object-position: 25% center; }
 .bot-steps { list-style: none; counter-reset: bot; border-left: 2px solid #626262; }
-.bot-steps li { counter-increment: bot; position: relative; }
-.bot-steps li::before { content: counter(bot, decimal-leading-zero); color: #00cbbe; font-weight: 700; margin-right: 16px; }
+.bot-steps li { counter-increment: bot; position: relative; padding-left: 44px; }
+.bot-steps li::before { content: counter(bot, decimal-leading-zero); color: #00cbbe; font-weight: 700; position: absolute; left: 0; }
 .bot-steps li.is-reached::after { content: ''; position: absolute; left: -26px; top: 0; bottom: -20px; width: 2px; background: #00cbbe; }
 .prod--guard { outline: 4px solid #4a3beb; outline-offset: -4px; }
 .about-hero img, .career-photo { display: block; width: 100%; max-height: 650px; object-fit: cover; }
 .about-hero { margin-bottom: var(--sp-5); }
 .facts { grid-template-columns: repeat(3, 1fr); }
-.statement-panel { background: #eee; padding: clamp(24px, 4vw, 56px); }
+.statement-panel { border-top: 1px solid var(--line, #d8dde6); padding-top: clamp(24px, 3vw, 40px); }
+.statement-panel .h2 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
 .job > div { grid-column: span 3; }
 .job .btn, .job .link { margin: 12px 16px 0 0; }
 .rows a:focus-visible, .course:focus-within { outline: 3px solid #005cff; outline-offset: 4px; }

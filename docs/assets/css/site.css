@@ -379,3 +379,8 @@ a.row:focus-visible::before{transform:scaleX(1)}
 /* Longues adresses web dans les articles : coupées plutôt que de déborder sur mobile */
 .prose{overflow-wrap:break-word}
 .prose a{overflow-wrap:anywhere}
+
+/* Passe graphique : lien ou bouton seul après une liste, en-têtes de tableau sur une ligne */
+:is(ul,ol) + p:has(> .link:only-child, > .btn:only-child){margin-top:28px}
+p:has(> .link:only-child) + p:has(> .btn:only-child){margin-top:20px}
+.table th{white-space:nowrap}

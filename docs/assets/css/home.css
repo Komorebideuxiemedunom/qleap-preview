@@ -6,7 +6,7 @@
 .hero-copy{grid-column:1/10;position:relative;z-index:2}
 .hero .h1{max-width:11.5ch;font-size:clamp(2.75rem,6.6vw,6.25rem)}
 .hero-lead{margin-top:clamp(24px,3vw,40px);max-width:46ch}
-.hero-q{position:absolute;right:var(--gut);top:-12px;width:min(34vw,520px);z-index:1;pointer-events:none}
+.hero-q{position:absolute;right:var(--gut);top:-12px;width:min(30vw,440px);z-index:1;pointer-events:none}
 .hero-q-svg{width:100%;height:auto;overflow:visible}
 .hero-q-svg .ink{fill:none;stroke:var(--ink);stroke-width:.35;opacity:.18}
 .hero-q-svg .tail{fill:var(--blue);transform-box:fill-box;transform-origin:14% 16%}
@@ -189,7 +189,7 @@ html:not(.motion) .mf-quote .w.hit::after{transform:scaleX(1)}
 .prod-intro .h2{max-width:18ch}
 .prod .plogo{height:auto}
 .prod--bot .media img{object-fit:cover}
-.guard-media{display:flex;align-items:center;padding:clamp(24px,4vw,56px)}
+.guard-media{display:flex;align-items:center;padding:clamp(24px,4vw,56px) var(--gut) clamp(24px,4vw,56px) clamp(24px,4vw,56px)}
 .guard-media video{height:auto;border:1px solid rgba(255,255,255,.25)}
 .vid-toggle{position:absolute;right:clamp(24px,4vw,56px);bottom:clamp(12px,2vw,24px);background:transparent;border:1.5px solid #fff;color:#fff;font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;padding:8px 14px;cursor:pointer}
 .vid-toggle:hover{background:#fff;color:var(--guard)}
@@ -229,3 +229,5 @@ html:not(.motion) .issue{--s:1}
 /* Finition visuelle (20/11) : le bouton vidéo suit la vidéo au lieu de flotter dans le coin */
 .guard-media{flex-direction:column;justify-content:center;gap:16px}
 .guard-media .vid-toggle{position:static;align-self:flex-start}
+/* Prochaines sessions sur mobile : les trois colonnes tiennent dans l'écran, sans prix coupé */
+@media (max-width:600px){.train-list .table th,.train-list .table td{padding-inline:0 10px}.train-list .table th:last-child,.train-list .table td:last-child{padding-right:0}.train-list .table td.num{white-space:normal}.train-list .table td:first-child{width:46%}}

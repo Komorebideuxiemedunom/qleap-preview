@@ -161,6 +161,7 @@ def tidy_prose(body):
     # « services de test logiciels » : court paragraphe en minuscules juste sous un titre
     body = re.sub(r"(</h[2-4]>)\s*<p>\s*([a-zà-ÿ][^<.]{0,40})\s*</p>",
                   lambda m: m.group(1) if len(m.group(2).split()) <= 5 else m.group(0), body)
+    body = re.sub(r"^\s*<p>\s*([a-zà-ÿ][^<.]{0,40})\s*</p>", lambda m: "" if len(m.group(1).split()) <= 5 else m.group(0), body)
     # titre suivi directement d'un titre de même niveau ou plus haut : section vide
     for _ in range(3):
         body = re.sub(r"(<h([2-4])[^>]*>(?:(?!</h\2>).)*</h\2>)\s*(?=<h([2-4])[^>]*>)",
@@ -426,6 +427,29 @@ def asset_version(rel_path):
     return _versions[rel_path]
 
 
+NNBSP, NBSP = "\u202f", "\u00a0"
+
+
+def typo_text(t, lang):
+    """Typographie du texte affiché : tiret entre deux mots, espace après ®, ponctuation française."""
+    t = re.sub(r"(?<=\S) - (?=\S)", NBSP + "– ", t)
+    t = re.sub(r"®(?=[A-Za-zÀ-ÿ])", "® ", t)
+    if lang == "fr":
+        # pas dans une entité HTML (&amp; &#39;) : le point-virgule en fait partie
+        t = re.sub(r"(&#?\w+)?(?<=[\wÀ-ÿ»)])[ \u00a0]?([?!;])(?=\s|$)", lambda m: m.group(0) if m.group(1) and m.group(2) == ";" else (m.group(1) or "") + NNBSP + m.group(2), t)
+        t = re.sub(r"(?<=[\wÀ-ÿ»)]) ?:(?=\s)", NBSP + ":", t)
+    return t
+
+
+def typo_html(doc, lang):
+    out, pos = [], 0
+    # texte entre les balises, hors <script>, <style>, <pre>, <code>, <textarea>
+    for m in re.finditer(r"<(script|style|pre|code|textarea)\b.*?</\1>|<[^>]+>", doc, flags=re.S):
+        out.append(typo_text(doc[pos:m.start()], lang)); out.append(m.group(0)); pos = m.end()
+    out.append(typo_text(doc[pos:], lang))
+    return "".join(out)
+
+
 def write(path, doc):
     dest = OUT / path.lstrip("/") / "index.html" if path.endswith("/") else OUT / path.lstrip("/")
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -435,6 +459,10 @@ def write(path, doc):
     doc = re.sub(r'((?:href|src)="/assets/(?:css|js)/[^"?]+\.(?:css|js))"', lambda m: f'{m.group(1)}?v={asset_version(m.group(1).split("=", 1)[1][2:])}"', doc)
     doc = re.sub(r'((?:href|src|poster|data-src|srcset)=")/(?!/)', r"\1" + rel, doc)
     lang_dir = "en/" if path.startswith("/en/") else ""
+    doc = re.sub(r'(<a class="link"[^>]*>)((?:(?!</a>).)*?)</a>', lambda m: m.group(0) if 'class="arw"' in m.group(2) else f'{m.group(1)}{m.group(2)} <span class="arw" aria-hidden="true"></span></a>', doc, flags=re.S)
+    m = re.search(r'<html lang="(\w+)"', doc)
+    if m:
+        doc = typo_html(doc, m.group(1))
     doc = doc.replace("<head>", f"<head>\n<script>window.QBASE='{rel}';window.QHOME='{rel}{lang_dir}'</script>", 1)
     dest.write_text(doc)
 
@@ -747,8 +775,9 @@ def main():
     data = OUT / "assets/data"
     for lang in LANGS:
         suf = ".fr" if lang == "fr" else ""
-        (data / f"sessions{suf}.json").write_text(json.dumps(sessions(lang), ensure_ascii=False, indent=2) + "\n")
-        (data / f"courses{suf}.json").write_text(json.dumps([{k: v for k, v in c.items() if k != "item"} for c in courses(lang)], ensure_ascii=False, indent=2) + "\n")
+        nice = lambda rows: [{k: typo_text(v, lang) if k == "title" and isinstance(v, str) else v for k, v in r.items()} for r in rows]
+        (data / f"sessions{suf}.json").write_text(json.dumps(nice(sessions(lang)), ensure_ascii=False, indent=2) + "\n")
+        (data / f"courses{suf}.json").write_text(json.dumps(nice([{k: v for k, v in c.items() if k != "item"} for c in courses(lang)]), ensure_ascii=False, indent=2) + "\n")
     proto_pages()
     blog_pages()
     article_pages()
