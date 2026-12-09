@@ -99,6 +99,8 @@ def build(PAGES=PAGES, PARTIALS_DIR=None, prefix=""):
     print(f"{n} pages générées dans {OUT / prefix}")
 
 if __name__ == "__main__":
-    build()
+    # V1 : bilingue, aux adresses du site en ligne (tools/build_v1.py) ; V2 : maquette anglaise sous /v2/
+    import runpy
+    runpy.run_path(str(ROOT / "tools" / "build_v1.py"), run_name="__main__")
     if (ROOT / "pages-v2").exists():
         build(ROOT / "pages-v2", ROOT / "partials-v2", "v2")

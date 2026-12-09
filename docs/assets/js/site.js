@@ -1,5 +1,6 @@
 /* Q-LEAP : comportements communs (header, menu, apparitions, vidéos). Sans dépendance. */
 (() => {
+  const FR = document.documentElement.lang === 'fr', LOC = FR ? 'fr-FR' : 'en-GB', DATA = (window.QBASE || '/') + 'assets/data/', SUF = FR ? '.fr' : '';
   const html = document.documentElement;
   const motion = html.classList.contains('motion');
 
@@ -24,7 +25,7 @@
   const setMenu = (open) => {
     html.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', String(open));
-    btn.querySelector('span').textContent = open ? 'Close' : 'Menu';
+    btn.querySelector('span').textContent = open ? (FR ? 'Fermer' : 'Close') : 'Menu';
     document.body.style.overflow = open ? 'hidden' : '';
     panel.toggleAttribute('inert', !open);
     if (open) setTimeout(() => panel.querySelector('a')?.focus(), 80);
@@ -64,7 +65,7 @@
     const wrap = v.closest('[data-video]');
     const toggle = wrap?.querySelector('[data-video-toggle]');
     let userPaused = !motion;
-    const sync = () => toggle && (toggle.textContent = v.paused ? 'Play video' : 'Pause video');
+    const sync = () => toggle && (toggle.textContent = v.paused ? (FR ? 'Lire la vidéo' : 'Play video') : (FR ? 'Mettre la vidéo en pause' : 'Pause video'));
     const loadSources = () => {
       const lazy = v.querySelectorAll('source[data-src]');
       if (lazy.length) { lazy.forEach((so) => { so.src = so.dataset.src; so.removeAttribute('data-src'); }); v.load(); }

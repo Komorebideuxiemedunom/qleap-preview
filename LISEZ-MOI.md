@@ -59,3 +59,18 @@ Validation V2 : préprod (5 conseillers + Codex : concept fusionné de premiers 
 - `python3 sync_live.py . ~/q-leap-website` puis `python3 build.py` : reprend les formations publiées (content/trainings du dépôt Q-LEAP/q-leap-website) dans docs/assets/data/courses.json, sessions.json, le catalogue et le JSON-LD Course de /training/ (V1 et V2).
 - Ajouts venus du site en ligne : ISTQB® Certified Tester - Finance Testing (CT-FT), AI-Augmented Test Automation (filtre d'organisation « Q-Leap »), les 27 sessions 2026-2027, l'offre Test Automation Expert (M/F) sur /careers/. Le prix du CT-AI (1 950 €) est maintenant affiché, comme en ligne.
 - Corrections : espaces manquants entre les lignes animées des titres (« defectbefore », lu ainsi par Google, les lecteurs d'écran et en mouvement réduit), `{{hdrclass}}` non remplacé dans l'en-tête V1.
+
+## V1 + recommandations SEO/GEO (09/12/2026)
+La V1 reprend maintenant les adresses du site en ligne : français à la racine, anglais sous /en/ (ex. /testing-service/ et /en/testing/, /join-us/ et /en/career/, /innovations/ et /en/innovations/). La V2 ne change pas (/v2/, en anglais).
+
+Générer : `python3 tools/import_live.py ~/q-leap-website` (contenu du site en ligne → content/items.json, images et PDF utilisés → docs/assets/), puis `python3 build.py` (tools/build_v1.py pour la V1, puis la V2).
+
+- **Version française** : pages-fr/ et partials-fr/ (traductions des 12 pages), docs/assets/data/quiz.fr.json, sessions.fr.json, courses.fr.json ; les scripts JS lisent `<html lang>`. Sélecteur FR/EN dans l'en-tête et le menu mobile, vers la page équivalente.
+- **Contenu repris** du site en ligne, mis au gabarit de la maquette : 74 articles de blog (/blog/, /en/blog/ + liste), 26 fiches formation (prix, durée, langues, sessions avec réservation, PDF), 26 études de cas (listées sur Nos références), 16 offres d'emploi, 10 pages de services (automatisation, performance, UX, UAT, Factory, liées depuis Tests), politique de confidentialité. Le quiz de la maquette reprend l'adresse du quiz en ligne.
+- **Redirections** : chaque autre adresse du site en ligne (sitemap, anciennes redirections WordPress) et de l'ancienne maquette a une page de redirection (meta refresh + canonical) ; la liste est aussi dans content/redirects.json et docs/_redirects (format 301 pour un hébergeur qui les gère). Les 180 adresses du sitemap actuel répondent.
+- **SEO** : title et meta description par page (140-155 caractères sur les pages principales), canonical, hreflang fr/en/x-default, Open Graph et Twitter (image par défaut assets/img/og-default.jpg, copie JPEG des images WebP), JSON-LD Organization/ProfessionalService, WebSite, WebPage + BreadcrumbList, Course (+ sessions), BlogPosting, Service, Event, ItemList. sitemap.xml avec les alternates de langue.
+- **GEO** : docs/llms.txt (présentation, contacts, pages principales, formations FR/EN, études de cas).
+- **Maquette** : `PREVIEW = True` dans tools/build_v1.py garde noindex partout et robots.txt Disallow. À la mise en ligne : `PREVIEW = False`.
+- **Contenu corrigé** (Lucas, 09/12) : « Meet and share » ne liste plus que Meetups et Webinaires ; Lunch & Learn et Club Innovation retirés (événements, accessibilité, accueil), V1 et V2.
+
+Restent à valider : traductions (intitulés de postes repris du site FR, quiz FR à faire relire par un formateur comme l'anglais), poids des images importées (33 Mo, à optimiser avant mise en ligne), réservations et candidatures par mailto (pas de formulaire).

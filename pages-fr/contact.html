@@ -1,0 +1,63 @@
+<!--meta {"title": "Contact : tests logiciels, formations, carrière | Q-Leap", "desc": "Un logiciel à tester, une formation ISTQB à réserver, une candidature ? Contactez Q-Leap à Bertrange, à dix minutes de Luxembourg-Ville. Réponse ciblée.", "path": "contact/", "nav": "contact", "js": ["/assets/js/contact.js"]} -->
+<section class="phead">
+  <div class="wrap">
+    <ol class="crumbs" aria-label="Fil d’Ariane"><li><a href="/">Accueil</a></li><li aria-current="page">Contact</li></ol>
+    <p class="eyebrow">Contact</p>
+    <h1 class="h1 line-in"><span><span>Dites-nous ce dont</span></span> <span><span>vous avez besoin.</span></span></h1>
+    <p class="lead">Une seule question d’abord, pour que la bonne personne vous réponde. Un test manager pour les projets, l’équipe formation pour les cours, un responsable d’équipe pour les candidatures.</p>
+  </div>
+  {{svg:q:phead-q}}
+</section>
+
+<section class="section section--flush">
+  <div class="wrap grid">
+    <form class="contact-form" data-contact style="grid-column:1/8" novalidate>
+      <fieldset class="field" style="border:0;padding:0;margin:0 0 40px">
+        <legend class="eyebrow" style="margin-bottom:16px">Je souhaite</legend>
+        <div class="choice">
+          <label><input type="radio" name="intent" value="project" checked><span>Faire tester un logiciel</span></label>
+          <label><input type="radio" name="intent" value="training"><span>Réserver une formation</span></label>
+          <label><input type="radio" name="intent" value="product"><span>Découvrir Q-Bot ou Q-Guard</span></label>
+          <label><input type="radio" name="intent" value="job"><span>Rejoindre Q-Leap</span></label>
+        </div>
+      </fieldset>
+      <div class="field" style="margin-bottom:28px">
+        <label for="c-name">Votre nom</label>
+        <input id="c-name" name="name" autocomplete="name">
+      </div>
+      <div class="field" style="margin-bottom:28px">
+        <label for="c-org">Entreprise ou organisation</label>
+        <input id="c-org" name="org" autocomplete="organization">
+      </div>
+      <div class="field" style="margin-bottom:36px">
+        <label for="c-msg" data-msg-label>Que devons-nous tester, et pour quand ?</label>
+        <textarea id="c-msg" name="msg" rows="4"></textarea>
+      </div>
+      <button class="btn" type="submit">Ouvrir l’e-mail <span class="sr">dans votre messagerie</span></button>
+      <p class="caption" style="margin-top:16px">Cette page prépare un e-mail à <strong data-to>contact@q-leap.eu</strong> dans votre propre messagerie. Elle n’envoie ni n’enregistre rien. Pas de messagerie ? Copiez l’adresse indiquée sous « En direct ».</p>
+    </form>
+
+    <div style="grid-column:9/13">
+      <p class="eyebrow">En direct</p>
+      <ul class="rows" style="border-top-width:1px">
+        <li class="row" style="grid-template-columns:1fr;padding:20px 0"><span class="muted" style="font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;font-weight:700">Projets</span><span><a class="link" href="mailto:contact@q-leap.eu">contact@q-leap.eu</a><button class="copy-btn" type="button" data-copy="contact@q-leap.eu">Copier</button></span></li>
+        <li class="row" style="grid-template-columns:1fr;padding:20px 0"><span class="muted" style="font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;font-weight:700">Formations</span><span><a class="link" href="mailto:training@q-leap.eu">training@q-leap.eu</a><button class="copy-btn" type="button" data-copy="training@q-leap.eu">Copier</button></span></li>
+        <li class="row" style="grid-template-columns:1fr;padding:20px 0"><span class="muted" style="font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;font-weight:700">Téléphone</span><a class="link" href="tel:+352202117">+352 20 21 17</a></li>
+        <li class="row" style="grid-template-columns:1fr;padding:20px 0"><span class="muted" style="font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;font-weight:700">Bureau</span><span>10B rue des Mérovingiens<br>L-8070 Bertrange, Luxembourg</span><a class="link" href="https://www.openstreetmap.org/search?query=10B%20rue%20des%20M%C3%A9rovingiens%20Bertrange" rel="noopener">Ouvrir la carte <span class="arw" aria-hidden="true"></span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="wrap grid">
+    <div style="grid-column:1/6">
+      <div class="media" data-mask style="aspect-ratio:4/5"><img src="/assets/img/qleap-bureaux.jpg" alt="Un membre de l’équipe Q-Leap vu de dos, portant un t-shirt « Don’t panic, call Q-Leap », dans les bureaux de Bertrange" loading="lazy" width="1000" height="667" style="object-position:30% 50%"></div>
+    </div>
+    <div style="grid-column:7/13;align-self:end">
+      <p class="eyebrow">Bertrange</p>
+      <h2 class="h2">À dix minutes de Luxembourg-Ville.</h2>
+      <p class="lead" style="margin-top:24px">Nos bureaux accueillent les formations en salle, l’atelier Q-Bot et l’équipe. Venez prendre un café avant de signer quoi que ce soit.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,291 @@
+<!--meta {"title": "Q-Leap | Experts en tests de logiciels au Luxembourg", "desc": "Q-Leap teste vos logiciels avant vos utilisateurs : tests fonctionnels, accessibilité, performance, formations ISTQB accréditées. À Bertrange depuis 2012.", "path": "", "nav": "home", "css": ["home.css"], "js": ["/assets/js/home.js"], "bodyClass": "home"} -->
+
+<!-- 1. HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Experts en qualité logicielle · Luxembourg depuis 2012</p>
+      <h1 class="h1 line-in" id="hero-title"><span><span>Nous trouvons</span></span> <span><span>le défaut avant</span></span> <span><span>vos utilisateurs.</span></span></h1>
+      <p class="lead hero-lead" data-reveal style="--d:420ms">Q-Leap est une équipe de testeurs certifiés ISTQB basée à Bertrange. Nous testons vos applications web, mobiles et métier, nous formons des testeurs et nous créons les outils qui nous manquaient.</p>
+    </div>
+    <div class="hero-q" aria-hidden="true">
+      {{svg:q:hero-q-svg}}
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="routes" aria-label="Où souhaitez-vous aller ?">
+      <a class="route" href="/testing/" data-reveal style="--d:520ms"><span class="num">01</span><span class="route-t">Faire tester un logiciel</span><span class="route-s">Fonctionnel, accessibilité, performance, UAT, UX, automatisation</span><span class="go" aria-hidden="true"></span></a>
+      <a class="route" href="/training/" data-reveal style="--d:600ms"><span class="num">02</span><span class="route-t">Obtenir la certification ISTQB</span><span class="route-s">Formations accréditées, prochaines dates et tarifs</span><span class="go" aria-hidden="true"></span></a>
+      <a class="route" href="/careers/" data-reveal style="--d:680ms"><span class="num">03</span><span class="route-t">Rejoindre l'équipe</span><span class="route-s">Testeurs, test leads, ingénieurs en automatisation</span><span class="go" aria-hidden="true"></span></a>
+    </nav>
+    <p class="proofbar" data-reveal style="--d:760ms"><span><b>ISTQB</b> organisme de formation accrédité</span><span><b>GASQ</b> centre d'examen officiel</span><span><b>25+</b> testeurs certifiés</span><span><b>Depuis 2012</b> à Bertrange</span></p>
+  </div>
+</section>
+
+<!-- 2. SCROLLYTELLING : une release, quatre étapes, trois défauts -->
+<section class="story dark" id="how-we-test" aria-labelledby="story-title">
+  <div class="wrap">
+    <div class="story-head">
+      <p class="eyebrow">Notre méthode de test</p>
+      <h2 class="h2" id="story-title">Suivez une release à travers notre méthode. <span class="light">Vos utilisateurs ne verront jamais ces défauts.</span></h2>
+      <p class="caption">Scénario de démonstration sur une application de réservation fictive. La méthode est la nôtre, l'application et les chiffres sont des illustrations. <a class="skipdemo" href="#svc-title">Passer la démo</a></p>
+    </div>
+  </div>
+  <div class="wrap story-grid">
+    <ol class="story-steps">
+      <li class="step" data-step="0">
+        <span class="step-n">01 · Analyse des besoins</span>
+        <h3 class="h3">Avant le moindre test, nous lisons ce que la release doit faire.</h3>
+        <p>Spécifications, user stories, réglementation, tout ce que chacun tient pour acquis. Trois exigences pour cette release :</p>
+        <ul class="reqs">
+          <li><b>R1</b> Une réservation peut être finalisée au clavier seul.</li>
+          <li><b>R2</b> La recherche répond en moins de 2 secondes avec 500 personnes connectées.</li>
+          <li><b>R3</b> Un paiement crée exactement une réservation.</li>
+        </ul>
+      </li>
+      <li class="step" data-step="1">
+        <span class="step-n">02 · Planification</span>
+        <h3 class="h3">Chaque exigence devient un test, avec le risque noté à côté.</h3>
+        <p>Accessibilité, performance et contrôles fonctionnels réunis dans un seul plan, classé selon ce qui pénaliserait le plus vos utilisateurs.</p>
+        <ul class="reqs">
+          <li><b>TC-01</b> Parcours clavier jusqu'à Confirmer. Accessibilité, WCAG 2.1.1.</li>
+          <li><b>TC-02</b> Recherche avec 500 utilisateurs simultanés. Performance.</li>
+          <li><b>TC-03</b> Bouton Retour après paiement. Fonctionnel.</li>
+        </ul>
+      </li>
+      <li class="step" data-step="2">
+        <span class="step-n">03 · Exécution</span>
+        <h3 class="h3">Puis nous les exécutons. À la main quand le jugement compte, automatisés quand la répétition domine.</h3>
+        <ul class="reqs reqs--fail">
+          <li><b>TC-01 en échec</b> Le focus saute de Places à Conditions. Confirmer reste inaccessible.</li>
+          <li><b>TC-02 en échec</b> 4,8 s au 95e percentile avec 500 utilisateurs.</li>
+          <li><b>TC-03 en échec</b> Revenir en arrière après le paiement réserve les places deux fois.</li>
+        </ul>
+      </li>
+      <li class="step" data-step="3">
+        <span class="step-n">04 · Rapport</span>
+        <h3 class="h3">Un défaut n'est utile que si vos développeurs peuvent le corriger dès lundi.</h3>
+        <p>Chaque anomalie précise le résultat attendu, le résultat observé, la façon de la reproduire et ce qu'elle coûte à vos utilisateurs. Après la correction, nous testons à nouveau.</p>
+        <p class="step-end">Trois défauts trouvés. Trois corrigés et retestés. La release 4.2 passe en production et personne ne remarque rien. C'est notre métier.</p>
+        <a class="link" href="/testing/">Découvrir nos services de test <span class="arw" aria-hidden="true"></span></a>
+      </li>
+    </ol>
+
+    <div class="stage" aria-hidden="true">
+      <div class="stage-inner" data-stage>
+        <div class="canvas" data-canvas>
+          <!-- Rail des étapes -->
+          <div class="rail">
+            <span data-rail="0">Analyse</span><span data-rail="1">Planification</span><span data-rail="2">Exécution</span><span data-rail="3">Rapport</span>
+            <i class="rail-mark" data-rail-mark></i>
+          </div>
+
+          <!-- Application fictive -->
+          <div class="win" data-win>
+            <div class="win-bar"><span>booking.example</span><span class="win-rc" data-rc>Release 4.2 · candidate</span></div>
+            <div class="win-body">
+              <p class="win-h">Réserver une place</p>
+              <div class="fld" data-f="0"><span>Nom complet</span><b>Ana Weber</b></div>
+              <div class="fld" data-f="1"><span>E-mail</span><b>ana.weber@example.lu</b></div>
+              <div class="fld fld--half" data-f="2"><span>Date du voyage</span><b>12 déc. 2026</b></div>
+              <div class="fld fld--half" data-f="3"><span>Places</span><b>2</b></div>
+              <div class="win-btn" data-f="4" data-confirm>Confirmer la réservation<em data-nofocus>Inaccessible au clavier</em></div>
+              <div class="win-foot"><span data-f="5">Conditions</span><span>Aide</span></div>
+            </div>
+            <i class="focus" data-focus></i>
+            <!-- notes d'analyse -->
+            <span class="note" data-note="0" style="left:432px;top:252px">R1</span>
+            <span class="note" data-note="1" style="left:432px;top:96px">R2</span>
+            <span class="note" data-note="2" style="left:432px;top:448px">R3</span>
+            <!-- performance -->
+            <div class="perf" data-perf>
+              <p>TC-02 · temps de réponse de la recherche, p95</p>
+              <svg viewBox="0 0 480 222" class="perf-svg">
+                <line x1="0" y1="200" x2="480" y2="200" class="axis"/>
+                <line x1="0" y1="130" x2="480" y2="130" class="thr"/>
+                <text x="4" y="122" class="thr-t">objectif 2,0 s</text>
+                <path d="M0 186 L80 182 L160 176 L240 166 L300 150 L360 118 L420 64 L470 26" class="curve" data-curve/>
+                <circle cx="470" cy="26" r="6" class="dot" data-dot/>
+                <text x="372" y="18" class="val" data-val>4,8 s</text>
+                <text x="0" y="218" class="ax-t">50 utilisateurs</text>
+                <text x="480" y="218" class="ax-t" text-anchor="end">500 utilisateurs</text>
+              </svg>
+            </div>
+            <!-- double réservation -->
+            <div class="toasts" data-toasts>
+              <div class="toast" data-toast="0">Réservation A-1042 confirmée</div>
+              <div class="toast toast--dup" data-toast="1">Réservation A-1043 confirmée<em>Mêmes places, payées deux fois</em></div>
+            </div>
+            <!-- tampon final -->
+            <div class="ship" data-ship><i></i><span>Prêt pour la production</span></div>
+          </div>
+
+          <!-- Plan de test -->
+          <div class="plan" data-plan>
+            <p class="plan-h">Plan de test · Release 4.2</p>
+            <ol>
+              <li data-tc="0"><b>TC-01</b><span>Parcours clavier vers Confirmer</span><em data-st>Non exécuté</em></li>
+              <li data-tc="1"><b>TC-02</b><span>Recherche à 500 utilisateurs</span><em data-st>Non exécuté</em></li>
+              <li data-tc="2"><b>TC-03</b><span>Retour après paiement</span><em data-st>Non exécuté</em></li>
+            </ol>
+            <div class="plan-count"><span>Défauts ouverts</span><b data-count>0</b></div>
+          </div>
+
+          <!-- Fiches d'anomalie -->
+          <div class="issues" data-issues>
+            <article class="issue" data-issue="0"><header><b>A11Y-014</b><span>Majeur</span></header><p><i>Attendu</i> Le focus atteint Confirmer après Places.</p><p class="obs"><i>Observé</i> <s>Le focus saute à Conditions.</s></p><p><i>Impact</i> Les utilisateurs du clavier et des lecteurs d'écran ne peuvent pas réserver.</p><span class="fixed">Corrigé · retesté</span></article>
+            <article class="issue" data-issue="1"><header><b>PERF-007</b><span>Majeur</span></header><p><i>Attendu</i> 2,0 s maximum, p95, 500 utilisateurs.</p><p class="obs"><i>Observé</i> <s>4,8 s.</s></p><p><i>Impact</i> La recherche expire le jour du lancement.</p><span class="fixed">Corrigé · retesté</span></article>
+            <article class="issue" data-issue="2"><header><b>FUNC-031</b><span>Critique</span></header><p><i>Attendu</i> Un paiement, une réservation.</p><p class="obs"><i>Observé</i> <s>Le retour après paiement réserve deux fois.</s></p><p><i>Impact</i> Les clients débités deux fois demandent un remboursement.</p><span class="fixed">Corrigé · retesté</span></article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SERVICES -->
+<section class="section" aria-labelledby="svc-title">
+  <div class="wrap grid">
+    <div class="svc-head">
+      <p class="eyebrow">Services de test</p>
+      <h2 class="h2" id="svc-title">Choisissez le test adapté au risque.</h2>
+    </div>
+    <p class="lead svc-lead" data-reveal>Nous rejoignons votre projet avec un testeur dédié ou une équipe complète, sur site ou depuis nos bureaux, de la première spécification à la mise en production.</p>
+  </div>
+  <div class="wrap">
+    <ul class="rows">
+      <li><a class="row" href="/testing/#functional" data-reveal><span class="num">01</span><h3>Tests fonctionnels</h3><p>Les fonctionnalités principales font ce que prévoit la spécification, vérifiées à la main ou par script.</p><span class="go" aria-hidden="true"></span></a></li>
+      <li><a class="row" href="/accessibility/" data-reveal><span class="num">02</span><h3>Tests d'accessibilité</h3><p>Les obstacles repérés et expliqués au regard des WCAG et du RGAA, avant qu'un audit ou une plainte ne les révèle.</p><span class="go" aria-hidden="true"></span></a></li>
+      <li><a class="row" href="/testing/#performance" data-reveal><span class="num">03</span><h3>Tests de performance</h3><p>Rapidité, stabilité et capacité sous la charge d'un vrai jour de lancement.</p><span class="go" aria-hidden="true"></span></a></li>
+      <li><a class="row" href="/testing/#automation" data-reveal><span class="num">04</span><h3>Automatisation des tests</h3><p>Des suites de régression qui tournent chaque nuit, pour que vos testeurs se concentrent sur ce qui exige un humain.</p><span class="go" aria-hidden="true"></span></a></li>
+      <li><a class="row" href="/testing/#uat" data-reveal><span class="num">05</span><h3>Tests UAT (recette utilisateur)</h3><p>Vos utilisateurs métier confirment que le logiciel répond aux exigences convenues avant la mise en production.</p><span class="go" aria-hidden="true"></span></a></li>
+      <li><a class="row" href="/testing/#ux" data-reveal><span class="num">06</span><h3>Test d'expérience utilisateur (UX)</h3><p>De vrais utilisateurs, observés sur de vraies tâches, pour voir où ils hésitent et pourquoi.</p><span class="go" aria-hidden="true"></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. MANIFESTE (affiche réelle du bureau) -->
+<section class="manifesto" aria-labelledby="mf-title">
+  <div class="wrap grid">
+    <figure class="mf-photo" data-parallax>
+      <div class="media" data-mask><img src="/assets/img/qleap-atelier.jpg" alt="Trois consultants Q-Leap à la table de réunion à Bertrange, devant un kakémono où l'on lit : « If you think testing is expensive, try not testing »" width="768" height="960" loading="lazy"></div>
+      <figcaption class="caption">Salle de réunion, Bertrange.</figcaption>
+    </figure>
+    <div class="mf-copy">
+      <p class="eyebrow">Notre conviction</p>
+      <h2 class="mf-quote" id="mf-title" data-words>Si vous trouvez que tester coûte cher, essayez de ne pas tester.</h2>
+      <p class="lead">Un défaut trouvé dans une spécification coûte une conversation. Le même défaut trouvé par vos clients coûte un week-end de correctifs urgents et une part de leur confiance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PREUVES -->
+<section class="section soft" aria-labelledby="proof-title">
+  <div class="wrap">
+    <p class="eyebrow">Des faits vérifiables</p>
+    <h2 class="h2 proof-title" id="proof-title">Des faits, preuves à l'appui.</h2>
+    <div class="facts">
+      <div class="fact" data-reveal><b>2012</b><span>Depuis cette date, nous testons des logiciels au Luxembourg</span></div>
+      <div class="fact" data-reveal style="--d:80ms"><b>25+</b><span>Testeurs, test leads et test managers</span></div>
+      <div class="fact" data-reveal style="--d:160ms"><b>100 %</b><span>De nos testeurs sont certifiés ISTQB</span></div>
+      <div class="fact" data-reveal style="--d:240ms"><b>8e</b><span data-until="2026-11-26" data-after="Édition du Luxembourg Software Testing Event, organisée en novembre 2026">Édition du Luxembourg Software Testing Event, le 26 novembre 2026</span></div>
+    </div>
+    <div class="accred">
+      <p data-reveal><b>Organisme de formation</b> accrédité ISTQB</p>
+      <p data-reveal style="--d:80ms"><b>Centre d'examen</b> officiel GASQ</p>
+      <p data-reveal style="--d:160ms"><img src="/assets/img/made-in-luxembourg.png" alt="" width="40" height="40"><b>Q-Bot</b> Made in Luxembourg</p>
+    </div>
+    <div class="refs">
+      <p class="eyebrow">Réalisations récentes</p>
+      <ul class="rows">
+        <li><a class="row" href="/references/#alac" data-reveal><span class="num">UX</span><h3>Billetterie en ligne</h3><p>Tests d'expérience utilisateur sur une plateforme publique de billetterie en ligne pour l'ALAC.</p><span class="go" aria-hidden="true"></span></a></li>
+        <li><a class="row" href="/references/#post" data-reveal><span class="num">A11Y</span><h3>Conformité en accessibilité</h3><p>Tests d'accessibilité des services numériques de POST Group.</p><span class="go" aria-hidden="true"></span></a></li>
+      </ul>
+      <a class="link refs-all" href="/references/">Toutes nos références <span class="arw" aria-hidden="true"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PRODUITS -->
+<section aria-labelledby="prod-title" class="products">
+  <div class="wrap prod-intro">
+    <p class="eyebrow">Conçus par des testeurs</p>
+    <h2 class="h2" id="prod-title">Deux outils créés d'abord pour nos propres besoins.</h2>
+  </div>
+  <article class="prod prod--bot" aria-labelledby="bot-t">
+    <div class="copy">
+      {{svg:qbot:plogo:Q-BOT}}
+      <div>
+        <p class="eyebrow eyebrow--bot" style="color:#c8f4f0">Matériel · 2FA</p>
+        <h3 class="h2" id="bot-t">Dans vos tests, la dernière étape manuelle, c'était le téléphone.</h3>
+        <p style="margin-top:20px">Q-Bot est un petit boîtier qui valide l'authentification à deux facteurs sur un vrai smartphone Android, déclenché par votre chaîne de test avec un simple appel HTTP. LuxTrust Mobile, Microsoft et Google Authenticator, itsme. Conçu et fabriqué au Luxembourg.</p>
+      </div>
+      <a class="btn" href="https://q-bot.eu" rel="noopener">Découvrir Q-Bot <span class="sr">sur q-bot.eu</span></a>
+    </div>
+    <div class="media" data-mask><img src="/assets/img/qbot-photo-poste.webp" alt="Le boîtier Q-Bot avec un smartphone en place, à côté d'un écran affichant l'interface Q-Bot" width="1400" height="788" loading="lazy" style="object-position:30% 50%"></div>
+  </article>
+  <article class="prod prod--guard" aria-labelledby="guard-t">
+    <div class="copy">
+      {{svg:qguard:plogo:Q-GUARD}}
+      <div>
+        <p class="eyebrow " style="color:#e4e1ff">Logiciel · génération de tests</p>
+        <h3 class="h2" id="guard-t">Vos utilisateurs ont déjà écrit vos prochains cas de test.</h3>
+        <p style="margin-top:20px">Q-Guard observe l'usage réel d'une application web, repère les parcours que les utilisateurs répètent et les exporte en scripts Selenium, Robot Framework ou Playwright. Installé sur vos propres serveurs.</p>
+      </div>
+      <a class="btn" href="https://q-guard.app" rel="noopener">Découvrir Q-Guard <span class="sr">sur q-guard.app</span></a>
+    </div>
+    <div class="media guard-media" data-video>
+      <video data-autoplay muted loop playsinline preload="none" poster="/assets/video/qguard-motion-poster.jpg" width="2112" height="1160">
+        <source data-src="/assets/video/qguard-motion.webm" type="video/webm">
+        <source data-src="/assets/video/qguard-motion.mp4" type="video/mp4">
+      </video>
+      <button class="vid-toggle" type="button" data-video-toggle>Mettre la vidéo en pause</button>
+    </div>
+  </article>
+</section>
+
+<!-- 8. COMMUNAUTÉ + ÉQUIPE -->
+<section class="section section--flush" aria-labelledby="team-title">
+  <div class="wrap grid team">
+    <div class="team-a" data-parallax data-speed="-0.06">
+      <div class="media" data-mask style="aspect-ratio:4/5"><img src="/assets/img/qleap-salon-stand.jpg" alt="Un membre de l'équipe Q-Leap, souriant, sur un stand de salon avec un démonstrateur Q-Bot" width="768" height="960" loading="lazy"></div>
+    </div>
+    <div class="team-copy">
+      <p class="eyebrow">Communauté</p>
+      <h2 class="h2" id="team-title">Nous réunissons aussi les testeurs du Luxembourg.</h2>
+      <p class="lead" style="margin-top:24px">Le <span data-until="2026-11-26" data-after="Luxembourg Software Testing Event, organisé pour la 8e fois en novembre 2026">Luxembourg Software Testing Event, dont la 8e édition a lieu le 26 novembre 2026</span>, ainsi que des meetups et des webinaires où les testeurs échangent sur leurs outils et leurs méthodes.</p>
+      <a class="link" href="/events/">Événements et LSTE <span class="arw" aria-hidden="true"></span></a>
+      <hr class="rule">
+      <p class="eyebrow">Carrière</p>
+      <p class="h4">Postes ouverts pour consultants et analystes de test, de junior à senior.</p>
+      <a class="link" href="/careers/">Voir les postes ouverts <span class="arw" aria-hidden="true"></span></a>
+    </div>
+    <div class="team-b" data-parallax data-speed="0.08">
+      <div class="media" data-mask style="aspect-ratio:3/4"><img src="/assets/img/qleap-equipe-bureau.jpg" alt="Deux collègues de Q-Leap debout dans les bureaux de Bertrange" width="768" height="960" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FORMATION -->
+<section class="section train-last" aria-labelledby="train-title">
+  <div class="wrap grid">
+    <div class="train-head">
+      <p class="eyebrow">Formations</p>
+      <h2 class="h2" id="train-title">Faites-vous certifier par des testeurs de métier.</h2>
+      <p class="lead" style="margin-top:24px">Formations ISTQB accréditées, du niveau Foundation au niveau Advanced, ainsi qu'Agile, IA, ingénierie des exigences et analyse métier. L'examen est inclus dans la plupart des formations ISTQB.</p>
+      <div class="train-ctas">
+        <a class="btn" href="/training/#sessions">Toutes les dates et les tarifs</a>
+        <a class="link" href="/training/istqb-quiz/">Faites le quiz ISTQB <span class="arw" aria-hidden="true"></span></a>
+      </div>
+    </div>
+    <div class="train-list">
+      <table class="table" aria-describedby="train-title">
+        <thead><tr><th scope="col">Prochaines sessions</th><th scope="col">Dates</th><th scope="col">Prix HT</th></tr></thead>
+        <tbody data-sessions>
+          <tr><td colspan="3">Prochaines dates et tarifs : <a href="/training/#sessions">calendrier des formations</a> ou <a href="mailto:training@q-leap.eu">training@q-leap.eu</a></td></tr>
+        </tbody>
+      </table>
+      <p class="caption">Les dates passées disparaissent automatiquement. Session de groupe ou en intra-entreprise ? <a href="mailto:training@q-leap.eu">training@q-leap.eu</a></p>
+    </div>
+  </div>
+</section>

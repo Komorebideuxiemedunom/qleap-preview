@@ -1,6 +1,7 @@
 /* Accueil : séquence « release » pilotée par le scroll (rendu déterministe render(p), p de 0 à 4),
    manifeste mot à mot, parallaxe légère, prochaines sessions depuis sessions.json. Sans dépendance. */
 (() => {
+  const FR = document.documentElement.lang === 'fr', LOC = FR ? 'fr-FR' : 'en-GB', DATA = (window.QBASE || '/') + 'assets/data/', SUF = FR ? '.fr' : '';
   const motion = document.documentElement.classList.contains('motion');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -49,7 +50,7 @@
     };
 
     const tcState = (p, run, fail, pass) => (p < run ? 0 : p < fail ? 1 : p < pass ? 2 : 3);
-    const LABEL = ['Not run', 'Running', 'Failed', 'Passed'];
+    const LABEL = FR ? ['Non exécuté', 'En cours', 'Échec', 'Réussi'] : ['Not run', 'Running', 'Failed', 'Passed'];
     const CLS = ['', 'is-run', 'is-fail', 'is-pass'];
     const TIMES = [[2.0, 2.31, 3.34], [2.36, 2.62, 3.5], [2.68, 2.93, 3.66]];
     const lerpBox = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, w: a.w + (b.w - a.w) * t, h: a.h + (b.h - a.h) * t });
@@ -128,7 +129,7 @@
       const sh = ease(seg(p, 3.84, 3.96));
       ship.style.opacity = sh;
       ship.style.transform = `translateY(${(1 - sh) * 16}px)`;
-      const live = p > 3.9 ? 'Release 4.2 · live' : 'Release 4.2 · candidate';
+      const live = p > 3.9 ? (FR ? 'Release 4.2 · en production' : 'Release 4.2 · live') : 'Release 4.2 · candidate';
       if (rc.textContent !== live) rc.textContent = live;
     };
 
@@ -197,21 +198,21 @@
   /* ---------- Prochaines sessions ---------- */
   const tb = $('[data-sessions]');
   if (tb && 'fetch' in window) {
-    fetch((window.QBASE||'/')+'assets/data/sessions.json').then((r) => r.json()).then((list) => {
+    fetch(DATA+'sessions'+SUF+'.json').then((r) => r.json()).then((list) => {
       const today = new Date(); today.setHours(0, 0, 0, 0);
-      const fmt = (d, o) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', o);
+      const fmt = (d, o) => new Date(d + 'T12:00:00').toLocaleDateString(LOC, o);
       const next = list.filter((s) => new Date(s.start + 'T00:00:00') >= today)
         .sort((a, b) => a.start.localeCompare(b.start)).slice(0, 3);
       if (!next.length) {
-        tb.innerHTML = '<tr><td colspan="3">Next dates on request: <a href="mailto:training@q-leap.eu">training@q-leap.eu</a></td></tr>';
+        tb.innerHTML = '<tr><td colspan="3">' + (FR ? 'Prochaines dates sur demande : ' : 'Next dates on request: ') + '<a href="mailto:training@q-leap.eu">training@q-leap.eu</a></td></tr>';
         return;
       }
       tb.innerHTML = next.map((s) => {
         const same = s.start.slice(0, 7) === s.end.slice(0, 7);
-        const dates = `${fmt(s.start, same ? { day: 'numeric' } : { day: 'numeric', month: 'short' })} to ${fmt(s.end, { day: 'numeric', month: 'short', year: 'numeric' })}`;
-        const price = s.price_eur_ex_vat ? '€' + s.price_eur_ex_vat.toLocaleString('en-GB') : 'On request';
+        const dates = `${fmt(s.start, same ? { day: 'numeric' } : { day: 'numeric', month: 'short' })} ${FR ? 'au' : 'to'} ${fmt(s.end, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+        const price = s.price_eur_ex_vat ? (FR ? s.price_eur_ex_vat.toLocaleString('fr-FR') + '\u00a0€' : '€' + s.price_eur_ex_vat.toLocaleString('en-GB')) : (FR ? 'Sur demande' : 'On request');
         const title = s.title.replace(/\s-\s/, ', ');
-        return `<tr><td><a href="${window.QBASE||'/'}training/#${s.slug}">${title}</a></td><td class="num">${dates}</td><td class="num">${price}</td></tr>`;
+        return `<tr><td><a href="${window.QHOME||'/'}training/#${s.slug}">${title}</a></td><td class="num">${dates}</td><td class="num">${price}</td></tr>`;
       }).join('');
     }).catch(() => {});
   }

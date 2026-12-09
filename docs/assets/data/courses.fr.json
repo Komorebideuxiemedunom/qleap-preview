@@ -1,0 +1,132 @@
+[
+  {
+    "title": "AI-Augmented Test Automation - Automatiser ses tests avec l’IA",
+    "slug": "ai-augmented-test-automation-formation",
+    "path": "/trainings/ai-augmented-test-automation-formation/",
+    "organisation": "Q-Leap",
+    "level": "Other",
+    "duration_days": 2,
+    "price_eur_ex_vat": 1800,
+    "summary": "Formation pratique."
+  },
+  {
+    "title": "CFTL / ISTQB®Testeur Certifié, Intelligence Artificielle",
+    "slug": "istqb-certifie-ia",
+    "path": "/trainings/istqb-certifie-ia/",
+    "organisation": "ISTQB",
+    "level": "Other",
+    "duration_days": 4,
+    "price_eur_ex_vat": 1950,
+    "summary": "Découvrez notre formation Testeur Certifié - Intelligence Artificielle , conçue pour apprendre à maîtriser les Tests spécifiques à l'Intelligence Artificielle."
+  },
+  {
+    "title": "IQBBA Certifié Analyste Métier – Niveau Fondation",
+    "slug": "iqbba-analyste-metier-certifie-niveau-fondation",
+    "path": "/trainings/iqbba-analyste-metier-certifie-niveau-fondation/",
+    "organisation": "IQBBA",
+    "level": "Foundation",
+    "duration_days": 3,
+    "price_eur_ex_vat": 1750,
+    "summary": "Cette formation explore toutes les tâches, connaissances, outils et techniques nécessaires à l'identification et à la formalisation des besoins des entreprises pour proposer des solutions innovantes."
+  },
+  {
+    "title": "IREB Certifié Ingénierie des exigences – Niveau Fondation",
+    "slug": "ireb-foundation-ingenierie-des-exigences-certification",
+    "path": "/trainings/ireb-foundation-ingenierie-des-exigences-certification/",
+    "organisation": "IREB",
+    "level": "Foundation",
+    "duration_days": 3,
+    "price_eur_ex_vat": 1750,
+    "summary": "Cette formation permettra aux participants, à son terme, de maîtriser les principes fondamentaux de l'ingénierie des exigences conformément aux normes de l'IREB (International Requirements Engineering Board)."
+  },
+  {
+    "title": "ISTQB Certifié Analyste de Tests Techniques – Niveau Avancé",
+    "slug": "istqb-certified-technical-test-analyst-advanced-level",
+    "path": "/trainings/istqb-certified-technical-test-analyst-advanced-level/",
+    "organisation": "ISTQB",
+    "level": "Advanced",
+    "duration_days": 3,
+    "price_eur_ex_vat": 1850,
+    "summary": "L’analyste technique de tests a pour mission de mettre en œuvre un certain nombre de techniques pour analyser la structure interne du système, et l’évaluer en termes de performance, sécurité, fiabilité."
+  },
+  {
+    "title": "ISTQB Test Analyst Certifié - Niveau Avancé",
+    "slug": "istqb-certified-test-analyst-advanced-level",
+    "path": "/trainings/istqb-certified-test-analyst-advanced-level/",
+    "organisation": "ISTQB",
+    "level": "Advanced",
+    "duration_days": 4,
+    "price_eur_ex_vat": 2100,
+    "summary": "La diversité des systèmes et des métiers auxquels ils s’appliquent rend l’homologation des applications plus complexe."
+  },
+  {
+    "title": "ISTQB Test Manager Certifié - Niveau Avancé",
+    "slug": "istqb-test-manager-certifie-niveau-avance",
+    "path": "/trainings/istqb-test-manager-certifie-niveau-avance/",
+    "organisation": "ISTQB",
+    "level": "Advanced",
+    "duration_days": 5,
+    "price_eur_ex_vat": 3000,
+    "summary": "La qualification Testeur Certifié Niveau Avancé Test Manage s’adresse aux personnes qui ont atteint un point avancé dans leur carrière dans les tests logiciels et à toute personne qui veut une meilleure compréhension des tests…"
+  },
+  {
+    "title": "ISTQB Testeur Agile Certifié - Niveau Fondation extension",
+    "slug": "istqb-agile-extension-level",
+    "path": "/trainings/istqb-agile-extension-level/",
+    "organisation": "ISTQB",
+    "level": "Foundation",
+    "duration_days": 2,
+    "price_eur_ex_vat": 1250,
+    "summary": "La formation certifiante ISTQB testeur agile donnent aux testeurs les connaissances dont ils ont besoin pour faire partie d’une équipe de test en environnement agile."
+  },
+  {
+    "title": "ISTQB Testeur Certifié - Niveau Fondation",
+    "slug": "istqb-certified-tester-foundation-level",
+    "path": "/trainings/istqb-certified-tester-foundation-level/",
+    "organisation": "ISTQB",
+    "level": "Foundation",
+    "duration_days": 3,
+    "price_eur_ex_vat": 1650,
+    "summary": "La certification ISTQB niveau fondation est destinée à des personnes qui participent à des projets de tests logiciels."
+  },
+  {
+    "title": "ISTQB Testeur Certifié Test Automation Engineer - Niveau avancé",
+    "slug": "istqb-advanced-level-test-automation-engineer",
+    "path": "/trainings/istqb-advanced-level-test-automation-engineer/",
+    "organisation": "ISTQB",
+    "level": "Advanced",
+    "duration_days": 3,
+    "price_eur_ex_vat": 2450,
+    "summary": "Cette formation vous permettra de maîtriser la mise en place de l’automatisation des tests, quel que soit le type de projet, et de connaître les principales tâches de la personne en charge de la conception, du développement et…"
+  },
+  {
+    "title": "ISTQB® Testeur Certifié - Finance Testing",
+    "slug": "istqb-testeur-certifie-finance-testing",
+    "path": "/trainings/istqb-testeur-certifie-finance-testing/",
+    "organisation": "ISTQB",
+    "level": "Other",
+    "duration_days": 2,
+    "price_eur_ex_vat": 1800,
+    "summary": "La certification ISTQB® Testeur Certifié Finance Testing (CT-FT) s’adresse aux professionnels du test et de la qualité qui travaillent pour des banques, des assurances, des prestataires de paiement, des fintechs ou des…"
+  },
+  {
+    "title": "Tester avec l'IA générative - Formation certifiante ISTQB®",
+    "slug": "tester-avec-lia-generative-formation-certifiante-istqb",
+    "path": "/trainings/tester-avec-lia-generative-formation-certifiante-istqb/",
+    "organisation": "ISTQB",
+    "level": "Other",
+    "duration_days": 2,
+    "price_eur_ex_vat": 1800,
+    "summary": "Formation pratique."
+  },
+  {
+    "title": "TMMi Certifié Test Maturity Model Integration",
+    "slug": "tmmi-certified-professional",
+    "path": "/trainings/tmmi-certified-professional/",
+    "organisation": "TMMi",
+    "level": "Other",
+    "duration_days": 3,
+    "price_eur_ex_vat": 1850,
+    "summary": "Cette formation vous permettra de consolider les processus de test et de favoriser un retour sur investissement rapide."
+  }
+]

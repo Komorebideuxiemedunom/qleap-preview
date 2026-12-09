@@ -1,2 +1,5 @@
+# Maquette : rien n'est indexé. À la mise en ligne : Allow: / (PREVIEW = False dans tools/build_v1.py)
 User-agent: *
 Disallow: /
+
+Sitemap: https://q-leap.eu/sitemap.xml

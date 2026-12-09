@@ -1,0 +1,170 @@
+{
+  "reviewed": false,
+  "questions": [
+    {
+      "question": "Lequel des énoncés suivants décrit le MIEUX un cas de test ?",
+      "options": [
+        "Une séquence d’actions pour l’exécution des tests, aussi appelée script de test",
+        "Un ensemble de valeurs d’entrée et de résultats attendus, avec des préconditions et des postconditions, élaboré pour une condition de test",
+        "Un attribut du système spécifié dans les exigences",
+        "Un élément ou un événement du système qui peut être vérifié par des conditions de test"
+      ],
+      "answer": 1,
+      "explanation": "Un cas de test spécifie les données d’entrée, les résultats attendus ainsi que les préconditions et postconditions pertinentes."
+    },
+    {
+      "question": "Lequel des objectifs suivants est un objectif majeur du test ?",
+      "options": [
+        "Prévenir les défauts",
+        "Valider que le planning du projet se déroule comme prévu",
+        "Accroître la confiance dans l’équipe de développement",
+        "Prendre des décisions de mise en production"
+      ],
+      "answer": 0,
+      "explanation": "Le test peut prévenir des défauts grâce à l’évaluation précoce des produits d’activités."
+    },
+    {
+      "question": "Lequel des exemples suivants est une défaillance d’un système de régulation de vitesse d’une voiture ?",
+      "options": [
+        "Le développeur a oublié de renommer des variables",
+        "Du code inutile déclenchant une alarme a été inclus dans le système",
+        "Le système cesse de maintenir la vitesse définie lorsque le volume de la radio change",
+        "La spécification de conception indique à tort des vitesses en miles par heure"
+      ],
+      "answer": 2,
+      "explanation": "Une défaillance est un comportement observé qui s’écarte du comportement attendu."
+    },
+    {
+      "question": "Lequel des éléments suivants est un défaut plutôt qu’une cause racine dans un bracelet de suivi d’activité physique ?",
+      "options": [
+        "L’auteur des exigences connaissait mal le domaine de l’entraînement physique",
+        "Le testeur n’avait pas été formé au test des transitions d’état",
+        "Une variable de configuration GPS incorrecte provoque parfois des problèmes de localisation",
+        "Le concepteur n’avait aucune expérience des objets connectés portables"
+      ],
+      "answer": 2,
+      "explanation": "La configuration incorrecte est un défaut ; les autres propositions décrivent des causes ou des circonstances."
+    },
+    {
+      "question": "Davantage de tests sont effectués sur les parties du système qui présentent plus de défauts que la moyenne. Quel principe du test est appliqué ?",
+      "options": [
+        "Paradoxe des pesticides",
+        "Le test dépend du contexte",
+        "Illusion de l’absence de défauts",
+        "Regroupement des défauts"
+      ],
+      "answer": 3,
+      "explanation": "Les défauts se concentrent souvent dans un petit nombre de composants."
+    },
+    {
+      "question": "Associez les activités A conception des tests, B implémentation des tests, C exécution des tests, D clôture des tests aux tâches suivantes : 1 saisir des demandes de modification pour les défauts non résolus, 2 identifier les données de test, 3 prioriser les scripts de test et créer les données de test, 4 analyser les anomalies et signaler les défauts.",
+      "options": [
+        "A-2, B-3, C-4, D-1",
+        "A-2, B-3, C-1, D-4",
+        "A-3, B-2, C-4, D-1",
+        "A-3, B-2, C-1, D-4"
+      ],
+      "answer": 0,
+      "explanation": "La conception identifie les données de test, l’implémentation les crée, l’exécution signale les défauts et la clôture traite les défauts non résolus."
+    },
+    {
+      "question": "Quel est un bénéfice de la traçabilité entre la base de test et les produits d’activités de test ?",
+      "options": [
+        "Les tests de maintenance peuvent être entièrement automatisés",
+        "Il est possible de déterminer si un nouveau cas de test augmente la couverture des exigences",
+        "Les managers peuvent identifier les testeurs qui ont trouvé les défauts les plus importants",
+        "Les tests de confirmation peuvent cibler les effets de bord d’une modification"
+      ],
+      "answer": 1,
+      "explanation": "La traçabilité permet d’évaluer la couverture par rapport à la base de test."
+    },
+    {
+      "question": "Laquelle des qualités suivantes est PLUS susceptible d’être présente chez un testeur que chez un développeur ?",
+      "options": [
+        "Une expérience pertinente",
+        "La capacité à voir ce qui pourrait mal fonctionner",
+        "Une bonne communication",
+        "L’attention aux détails"
+      ],
+      "answer": 1,
+      "explanation": "L’état d’esprit du testeur inclut la curiosité et l’anticipation des défaillances."
+    },
+    {
+      "question": "Soit les énoncés suivants : 1 chaque activité de développement devrait avoir une activité de test correspondante ; 2 le test devrait commencer dès que les documents sont finalisés ; 3 la conception et l’implémentation des tests doivent commencer pendant le développement ; 4 le test devrait commencer tôt. Quelle réponse est correcte ?",
+      "options": [
+        "Vrai : 1, 2 ; faux : 3, 4",
+        "Vrai : 2, 3 ; faux : 1, 4",
+        "Vrai : 1, 2, 4 ; faux : 3",
+        "Vrai : 1, 4 ; faux : 2, 3"
+      ],
+      "answer": 3,
+      "explanation": "Le test commence tôt ; imposer le démarrage de la conception et de l’implémentation des tests pendant chaque activité de développement est trop prescriptif."
+    },
+    {
+      "question": "Les tests s’appuient sur des spécifications d’interface, recherchent des erreurs de communication et combinent des approches fonctionnelles et structurelles. Quel niveau de test est le PLUS probable ?",
+      "options": [
+        "Test d’intégration des composants",
+        "Test d’acceptation",
+        "Test système",
+        "Test de composants"
+      ],
+      "answer": 0,
+      "explanation": "Le test d’intégration se concentre sur les interfaces et les interactions entre composants."
+    },
+    {
+      "question": "Lequel des énoncés suivants concernant les types et les niveaux de test est correct ?",
+      "options": [
+        "Le test boîte blanche est limité aux niveaux composant et intégration",
+        "Le test fonctionnel peut être effectué à n’importe quel niveau, mais le test boîte blanche uniquement au niveau composant",
+        "Les tests fonctionnels, non fonctionnels et boîte blanche peuvent être effectués à n’importe quel niveau de test",
+        "Le test boîte blanche est limité aux niveaux composant et intégration, tandis que les autres types de test peuvent être effectués à n’importe quel niveau"
+      ],
+      "answer": 2,
+      "explanation": "Les types de test peuvent être appliqués à différents niveaux de test."
+    },
+    {
+      "question": "En quoi le test de confirmation et le test de régression diffèrent-ils ?",
+      "options": [
+        "Le test de régression vérifie les tests précédents, tandis que le test de confirmation vérifie les effets de bord",
+        "Le test de confirmation vérifie la correction d’un défaut ; le test de régression recherche des effets négatifs ailleurs",
+        "Le test de régression vérifie les effets de bord ; le test de confirmation vérifie que tous les résultats précédents sont identiques",
+        "Le test de confirmation vérifie les modifications ; le test de régression ne réexécute que les tests en échec"
+      ],
+      "answer": 1,
+      "explanation": "Le test de confirmation vérifie une correction précise ; le test de régression recherche des conséquences non souhaitées."
+    },
+    {
+      "question": "Quel est un usage de l’analyse d’impact en maintenance ?",
+      "options": [
+        "Décider s’il faut apporter une correction en fonction de ses conséquences potentielles",
+        "Définir comment les données doivent être migrées",
+        "Décider quel correctif urgent apporte le plus de valeur aux utilisateurs",
+        "Déterminer l’efficacité des nouveaux tests de maintenance"
+      ],
+      "answer": 0,
+      "explanation": "L’analyse d’impact éclaire les décisions en évaluant les conséquences d’une modification."
+    },
+    {
+      "question": "Quelle réponse décrit correctement la valeur du test statique ?",
+      "options": [
+        "Les revues augmentent à la fois la qualité des spécifications et le temps de développement",
+        "Le test statique rend les défauts plus faciles à supprimer plus tard",
+        "L’analyse statique améliore les exigences de mauvaise qualité et la communication",
+        "L’analyse statique trouve des défauts dans le code que le test dynamique seul pourrait manquer"
+      ],
+      "answer": 3,
+      "explanation": "L’analyse statique peut révéler des défauts sans exécuter le code."
+    },
+    {
+      "question": "Quelle séquence représente le MIEUX les activités du processus de revue ?",
+      "options": [
+        "Lancement, sélection des réviseurs, revue individuelle, réunion, retravail",
+        "Planification et préparation, réunion générale, revue individuelle, correction, reporting",
+        "Préparation, détection des défauts, réunion, retravail, reporting",
+        "Planification, lancement de la revue, revue individuelle, réunion de revue, correction et reporting"
+      ],
+      "answer": 3,
+      "explanation": "Une revue est planifiée et lancée, puis suivent la revue individuelle, la communication et l’analyse, enfin la correction et le reporting."
+    }
+  ]
+}

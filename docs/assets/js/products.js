@@ -1,11 +1,12 @@
 (() => {
+  const FR = document.documentElement.lang === 'fr', LOC = FR ? 'fr-FR' : 'en-GB', DATA = (window.QBASE || '/') + 'assets/data/', SUF = FR ? '.fr' : '';
   const button = document.querySelector('[data-model-load]');
   if (button) button.addEventListener('click', () => {
     const frame = button.closest('[data-model-frame]');
     const viewer = document.createElement('model-viewer');
     viewer.setAttribute('src', (window.QBASE||'/')+'assets/models/qbot.glb');
     viewer.setAttribute('poster', (window.QBASE||'/')+'assets/img/qbot-v3-hero.png');
-    viewer.setAttribute('alt', 'Interactive 3D model of the Q-Bot device and smartphone dock');
+    viewer.setAttribute('alt', FR ? 'Modèle 3D interactif du Q-Bot et de son support de smartphone' : 'Interactive 3D model of the Q-Bot device and smartphone dock');
     viewer.setAttribute('camera-controls', '');
     frame.querySelector('[data-model-poster]').replaceWith(viewer);
     button.remove();
