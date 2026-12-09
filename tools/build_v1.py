@@ -149,7 +149,9 @@ MONTHS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "
 
 
 LOGO_NAMES = {"selenium": "Selenium", "ranorex": "Ranorex", "soapui": "SoapUI", "cucumber": "Cucumber",
-              "2024/01/2.png": "Ranorex", "2024/01/1-1.png": "SoapUI", "2023/12/9.png": "Cucumber"}
+              "2024/01/2.png": "Ranorex", "2024/01/1-1.png": "SoapUI", "2023/12/9.png": "Cucumber",
+              "2023/12/8.png": "Appium", "2023/12/6.png": "Xray", "jira": "Jira", "design-sans-titre-4.png": "WAVE",
+              "2023/12/9-2.png": "Apache JMeter", "axe-logo": "axe"}
 
 
 def tidy_prose(body):
@@ -163,6 +165,10 @@ def tidy_prose(body):
     for _ in range(3):
         body = re.sub(r"(<h([2-4])[^>]*>(?:(?!</h\2>).)*</h\2>)\s*(?=<h([2-4])[^>]*>)",
                       lambda m: "" if int(m.group(3)) <= int(m.group(2)) else m.group(1), body, flags=re.S)
+    # adresse e-mail écrite comme un lien sans adresse : <a>contact@q-leap.eu</a>
+    body = re.sub(r"<a(?: [^>]*)?>\s*([\w.+-]+@[\w-]+(?:\.[\w-]+)+)\s*</a>", lambda m: m.group(0) if "href=" in m.group(0) else f'<a href="mailto:{m.group(1)}">{m.group(1)}</a>', body)
+    # lien sans texte autour d'une seule image décorative (logos liés à la page elle-même) : on garde l'image
+    body = re.sub(r'<a [^>]*>\s*(<img [^>]*alt=""[^>]*>)\s*</a>', r"\1", body)
     # suites d'au moins deux petites images (≤ 320 px) : une rangée de logos
     def row(m):
         imgs = re.findall(r"<img[^>]*>", m.group(0))
@@ -260,8 +266,10 @@ def local_url(href, lang):
     m = re.match(r"^(?:https?://(?:www\.)?q-leap\.eu)?(/[^\"#?]*)?([?#][^\"]*)?$", href)
     if not m or not href or href.startswith("//"):
         return href
-    path, tail = m.group(1) or "/", m.group(2) or ""
     absolute = href.startswith("http")
+    if absolute and not m.group(1):  # « https://q-leap.eu » tout court : le vrai site, voulu tel quel
+        return href
+    path, tail = m.group(1) or "/", m.group(2) or ""
     key = path.strip("/")
     key = key + "/" if key else ""
     if not absolute and key in PROTO:
@@ -314,11 +322,19 @@ def header(page):
     code, label = T[lang]["switch"]
     h = partial(lang, "header.html", hdrclass="on-dark" if page.dark else "", logo=svg("wordmark", "", "Q-LEAP, " + T[lang]["home"].lower()),
                 nav=nav_html(lang, page.nav), panel=panel_html(lang, page.nav))
-    switch = f'<a class="lang-switch" href="{alt}" hreflang="{other}" lang="{other}" aria-label="{label}">{code}</a>'
-    h = h.replace('</ul>\n      <a class="btn"', '</ul>\n      ' + switch + '\n      <a class="btn"', 1)
-    h = h.replace('<div class="panel-foot">', f'<div class="panel-foot">\n    <a href="{alt}" hreflang="{other}" lang="{other}">{label}</a>', 1)
+    # Les deux langues, la langue de la page en évidence (pas un lien) : on lit « FR | EN » sur
+    # une page française avec FR actif, et non la seule langue vers laquelle on basculerait.
+    cur = f'<span class="lang-cur" aria-current="true">{lang.upper()}</span>'
+    link = f'<a href="{alt}" hreflang="{other}" lang="{other}" aria-label="{label}">{other.upper()}</a>'
+    pair = cur + link if lang == "fr" else link + cur
+    switch = f'<p class="lang-switch" role="group" aria-label="{"Langue" if lang == "fr" else "Language"}">{pair}</p>'
     h = h.replace('href="/"', f'href="{lang_home(lang)}"', 1)
-    return relink(h, lang)
+    # relink() ramène chaque lien vers la langue de la page : le sélecteur de langue est donc
+    # ajouté après, sinon « FR » sur une page anglaise pointait vers /en/.
+    h = relink(h, lang)
+    h = h.replace('</ul>\n      <a class="btn"', '</ul>\n      ' + switch + '\n      <a class="btn"', 1)
+    h = h.replace('<div class="panel-foot">', f'<div class="panel-foot">\n    {switch}', 1)
+    return h
 
 
 def footer(page):
@@ -742,7 +758,13 @@ def main():
     share_images()
     red = redirects()
     for p in PAGES.values():  # liens internes qui passeraient par une redirection : cible directe
-        p.body = re.sub(r'href="(/[^"#?]*)([#?][^"]*)?"', lambda m: f'href="{red[m.group(1)]}{m.group(2) or ""}"' if m.group(1) in red else m.group(0), p.body)
+        def direct(m, lang=p.lang):
+            target = red.get(m.group(1), m.group(1))
+            item = BY_PATH.get(target)  # article de l'autre langue alors que celle de la page existe
+            if item and item["lang"] != lang and item["alt"].get(lang):
+                target = item["alt"][lang]
+            return f'href="{target}{m.group(2) or ""}"' if target != m.group(1) else m.group(0)
+        p.body = re.sub(r'href="(/[^"#?]*)([#?][^"]*)?"', direct, p.body)
     for p in PAGES.values():
         write(p.path, render(p))
     for src, target in red.items():

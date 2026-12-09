@@ -319,9 +319,15 @@ a.row:focus-visible::before{transform:scaleX(1)}
 .ftr .sister{display:block}
 .ftr .cols :is(h2,h3)+p:not(.eyebrow){margin-top:0}
 /* ---------- V1 bilingue : sélecteur de langue, titres longs ---------- */
-.lang-switch{font-size:var(--fs-xs);font-weight:700;letter-spacing:.12em;text-decoration:none;color:var(--ink);padding:10px 4px;border-bottom:2px solid transparent}
-.lang-switch:hover{border-bottom-color:var(--blue)}
-.hdr.on-dark:not(.is-solid) .lang-switch{color:#fff}
+.lang-switch{display:flex;align-items:center;gap:2px;margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.12em}
+.lang-switch>*{padding:10px 6px;border-bottom:2px solid transparent;text-decoration:none;color:var(--ink-2)}
+.lang-switch>*+*{border-left:0}
+.lang-switch>*+*::before{content:"";display:inline-block;width:1px;height:.9em;background:currentColor;opacity:.35;margin-right:8px;vertical-align:-1px}
+.lang-switch .lang-cur{color:var(--ink);border-bottom-color:var(--blue)}
+.lang-switch a:hover{color:var(--ink)}
+.hdr.on-dark:not(.is-solid) .lang-switch>*{color:rgba(255,255,255,.7)}
+.hdr.on-dark:not(.is-solid) .lang-switch .lang-cur{color:#fff}
+.panel-foot .lang-switch{font-size:var(--fs-s)}
 @media (max-width:1100px){.nav .lang-switch{display:none}}
 .h1--long{font-size:clamp(2.25rem,4.6vw,4.25rem);line-height:1.02;max-width:22ch}
 /* ---------- contenu éditorial importé (articles, études de cas, offres, services) ---------- */
@@ -370,3 +376,6 @@ a.row:focus-visible::before{transform:scaleX(1)}
 .prose p>img{margin-block:1em .4em}
 .logo-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;margin-block:1.4em}
 .logo-row img{width:150px;height:auto;margin:0;object-fit:contain}
+/* Longues adresses web dans les articles : coupées plutôt que de déborder sur mobile */
+.prose{overflow-wrap:break-word}
+.prose a{overflow-wrap:anywhere}
