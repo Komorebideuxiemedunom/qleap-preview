@@ -352,3 +352,13 @@ a.row:focus-visible::before{transform:scaleX(1)}
 .row .link{margin-top:12px}
 .phead--article{padding-bottom:clamp(24px,3vw,48px)}
 .phead--article+.section--article{padding-top:clamp(24px,3vw,48px)}
+.quiz-gate{display:grid;gap:24px;max-width:760px}
+.quiz-gate__fields{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
+@media (max-width:640px){.quiz-gate__fields{grid-template-columns:1fr}}
+.check{display:flex;gap:12px;align-items:baseline;font-size:var(--fs-s,15px);line-height:1.5}
+.check input{flex:none;width:18px;height:18px;accent-color:var(--blue);transform:translateY(3px)}
+.check a{text-decoration:underline}
+.linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.quiz-history{margin:0 0 40px;max-width:760px}
+.quiz-history ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.quiz-history li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line,#ddd)}

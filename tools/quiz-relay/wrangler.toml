@@ -1,0 +1,29 @@
+# ISTQB quiz relay of the qleap-preview mock-up (see worker.js and README.md).
+# Separate from the live site's form relay (Q-LEAP/q-leap-website, tools/forms/relay): own name, own database.
+name = "qleap-quiz-preview"
+main = "worker.js"
+# Q-Leap's Cloudflare account (same as the form relay): pinned so a deploy cannot land elsewhere.
+account_id = "2909a1ed16e44263bb4600c368433040"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+[triggers]
+crons = ["17 3 * * *"] # daily purge of results older than 2 years
+
+[[d1_databases]]
+binding = "DB"
+database_name = "qleap-quiz-preview"
+database_id = "TO-FILL-BY-DEPLOY-SH"
+
+[vars]
+RECIPIENT = "digital@q-leap.eu"
+SENDER_EMAIL = "bot@q-leap.eu"
+SENDER_NAME = "Quiz ISTQB (maquette)"
+ALLOWED_ORIGINS = "https://komorebideuxiemedunom.github.io"
+BREVO_LIST_ID = "0" # set by setup-brevo.sh
+BREVO_NAME_ATTRS = "FIRSTNAME,LASTNAME" # set by setup-brevo.sh (PRENOM,NOM on a French account)
+# Questions and correct answers are read from the site itself (quiz.json, quiz.fr.json)
+QUIZ_DATA_URL = "https://komorebideuxiemedunom.github.io/qleap-preview/assets/data/"
+TRAINING_URL_FR = "https://komorebideuxiemedunom.github.io/qleap-preview/trainings/istqb-certified-tester-foundation-level/"
+TRAINING_URL_EN = "https://komorebideuxiemedunom.github.io/qleap-preview/en/trainings/istqb-certified-tester-foundation-level/"
+# Secrets, never in this file: npx wrangler secret put BREVO_API_KEY / ADMIN_PASSWORD
